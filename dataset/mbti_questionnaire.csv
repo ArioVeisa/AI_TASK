@@ -1,0 +1,61 @@
+id,question,dimension,category
+1,Saya merasa berenergi ketika berada di sekitar banyak orang,E/I,E
+2,Saya lebih fokus pada fakta dan detail konkret daripada kemungkinan masa depan,S/N,S
+3,Saya mengambil keputusan berdasarkan logika daripada perasaan,T/F,T
+4,Saya lebih suka membuat rencana detail sebelum memulai suatu proyek,J/P,J
+5,Saya lebih suka bekerja dalam tim daripada sendiri,E/I,E
+6,Saya lebih suka mengikuti prosedur yang sudah terbukti berhasil,S/N,S
+7,Saya dapat mengkritik ide orang lain tanpa mempertimbangkan perasaan mereka,T/F,T
+8,Saya merasa tidak nyaman dengan deadline yang tidak jelas,J/P,J
+9,Saya mudah memulai percakapan dengan orang yang baru saya kenal,E/I,E
+10,Saya memperhatikan detail-detail kecil yang sering terlewat orang lain,S/N,S
+11,Saya lebih menghargai keadilan daripada belas kasihan,T/F,T
+12,Saya lebih suka menyelesaikan tugas lebih awal daripada di detik terakhir,J/P,J
+13,Saya sering berbagi pikiran dan perasaan dengan orang lain,E/I,E
+14,Saya lebih percaya pada pengalaman praktis daripada teori,S/N,S
+15,Saya cenderung objektif dalam menilai situasi,T/F,T
+16,Saya suka memiliki jadwal yang terstruktur dan dapat diprediksi,J/P,J
+17,Saya merasa nyaman menjadi pusat perhatian,E/I,E
+18,Saya lebih suka bekerja dengan informasi yang konkret dan terukur,S/N,S
+19,Saya lebih fokus pada efisiensi daripada harmoni dalam kelompok,T/F,T
+20,Saya merasa stres ketika ada terlalu banyak hal yang belum terselesaikan,J/P,J
+21,Saya lebih suka menghabiskan waktu luang dengan bertemu teman-teman,E/I,E
+22,Saya cenderung realistis dan praktis dalam mengambil keputusan,S/N,S
+23,Saya dapat membuat keputusan sulit tanpa terlalu terpengaruh emosi,T/F,T
+24,Saya lebih suka mengambil keputusan dengan cepat daripada menunda-nunda,J/P,J
+25,Saya cepat beradaptasi dengan lingkungan sosial yang baru,E/I,E
+26,Saya lebih nyaman dengan tugas yang memiliki langkah-langkah jelas,S/N,S
+27,Saya lebih suka analisis yang sistematis dalam memecahkan masalah,T/F,T
+28,Saya suka memiliki closure dan penyelesaian yang pasti,J/P,J
+29,Saya sering berpikir sambil berbicara (thinking out loud),E/I,E
+30,Saya lebih suka menggunakan metode yang sudah teruji,S/N,S
+31,Saya cenderung skeptis dan mempertanyakan informasi yang diberikan,T/F,T
+32,Saya lebih nyaman dengan rutinitas yang konsisten,J/P,J
+33,Saya lebih suka memproses informasi dengan mendiskusikannya bersama orang lain,E/I,E
+34,Saya memfokuskan perhatian pada situasi saat ini daripada kemungkinan masa depan,S/N,S
+35,Saya lebih menghargai kompetensi daripada kehangatan dalam hubungan kerja,T/F,T
+36,Saya cenderung mengorganisir lingkungan kerja dan hidup saya,J/P,J
+37,Saya merasa terstimulasi oleh aktivitas dan keramaian,E/I,E
+38,Saya lebih suka informasi yang spesifik dan dapat diverifikasi,S/N,S
+39,Saya dapat tetap tenang dan rasional dalam situasi konflik,T/F,T
+40,Saya lebih suka bekerja dengan timeline yang jelas,J/P,J
+41,Saya mudah mengekspresikan emosi dan antusiasme saya,E/I,E
+42,Saya cenderung skeptis terhadap ide-ide yang terlalu inovatif,S/N,S
+43,Saya lebih suka memberikan feedback yang jujur meskipun menyakitkan,T/F,T
+44,Saya merasa produktif ketika memiliki daftar tugas yang terorganisir,J/P,J
+45,Saya lebih produktif ketika ada orang lain di sekitar,E/I,E
+46,Saya lebih suka bekerja dengan data dan fakta yang konkret,S/N,S
+47,Saya menganggap konsistensi dan prinsip lebih penting daripada pengecualian,T/F,T
+48,Saya lebih suka menyelesaikan satu tugas sebelum memulai yang lain,J/P,J
+49,Saya sering mencari interaksi sosial untuk mengatasi stres,E/I,E
+50,Saya memiliki ingatan yang baik untuk detail-detail spesifik,S/N,S
+51,Saya dapat memisahkan masalah pribadi dari masalah profesional,T/F,T
+52,Saya tidak suka perubahan mendadak dalam rencana yang sudah dibuat,J/P,J
+53,Saya merasa lebih percaya diri dalam situasi sosial yang ramai,E/I,E
+54,Saya lebih suka pendekatan step-by-step dalam menyelesaikan masalah,S/N,S
+55,Saya lebih suka debat intelektual daripada diskusi emosional,T/F,T
+56,Saya lebih suka memiliki kontrol atas situasi daripada spontanitas,J/P,J
+57,Saya lebih suka berkomunikasi secara verbal daripada tertulis,E/I,E
+58,Saya cenderung konservatif dalam menghadapi perubahan,S/N,S
+59,Saya menilai orang berdasarkan kemampuan mereka daripada kepribadian,T/F,T
+60,Saya merasa lebih aman dengan struktur dan aturan yang jelas,J/P,J
