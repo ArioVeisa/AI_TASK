@@ -1,7 +1,14 @@
 # PLAN RARA — Agen 2 Recommender + Orkestrasi LangGraph (Fase 3-4)
 
 Branch kamu: `rara/graph` → merge ke `main` lewat PR.
-Yang udah jadi (Ario): model klasifikasi di `models/`, Agen 1 di `agents/classifier_agent.py`, skema state di `agents/state.py`. Baca dulu dua file itu.
+Yang udah jadi (Ario): Agen 1 di `agents/classifier_agent.py`, skema state di `agents/state.py`. Baca dulu dua file itu.
+
+**SETUP PERTAMA (wajib setelah clone):**
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt   # atau: kagglehub pandas scikit-learn langchain langchain-core langgraph langchain-google-genai python-dotenv joblib
+.venv/bin/python train_classifier.py        # generate folder models/ (±10 detik)
+```
 
 State yang kamu baca: `mbti_type` (dari Agen 1). State yang kamu isi: `majors`.
 

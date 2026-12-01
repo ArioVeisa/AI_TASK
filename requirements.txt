@@ -1,0 +1,9 @@
+kagglehub
+pandas
+scikit-learn
+langchain
+langchain-core
+langgraph
+langchain-google-genai
+python-dotenv
+joblib

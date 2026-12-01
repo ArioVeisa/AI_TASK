@@ -1,7 +1,14 @@
 # PLAN CITRA — Agen 3 Explainer (LLM) + Laporan & Demo (Fase 3 & 5)
 
 Branch kamu: `citra/explainer` → merge ke `main` lewat PR.
-Yang udah jadi: model klasifikasi (`models/`), Agen 1 (`agents/classifier_agent.py`), skema state (`agents/state.py`).
+Yang udah jadi: Agen 1 (`agents/classifier_agent.py`), skema state (`agents/state.py`).
+
+**SETUP PERTAMA (wajib setelah clone):**
+```bash
+python3 -m venv .venv
+.venv/bin/pip install kagglehub pandas scikit-learn langchain langchain-core langgraph langchain-google-genai python-dotenv joblib
+.venv/bin/python train_classifier.py        # generate folder models/ (±10 detik)
+```
 Tunggu Rara commit `agents/recommender_agent.py` + `graph.py` dulu — atau lihat `RARA_PLAN.md` untuk format state `majors`.
 
 State yang kamu baca: `mbti_type`, `mbti_confidence`, `majors` (list of {major, confidence, reasoning}).
