@@ -55,6 +55,9 @@ def build_graph():
     return g.compile()
 
 
+graph = build_graph()  # dipakai `langgraph dev` (lihat langgraph.json)
+
+
 if __name__ == "__main__":
     from pathlib import Path
 

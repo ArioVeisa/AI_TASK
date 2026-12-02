@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": { "mbti": "./graph.py:graph" },
+  "env": ".env"
+}
