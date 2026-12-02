@@ -22,7 +22,11 @@ State yang kamu isi: `explanation` (teks penjelasan buat user).
 2. Bikin file `.env` di root project (JANGAN di-push — udah masuk `.gitignore`):
    ```
    GOOGLE_API_KEY=isi_key_kamu
+   LANGSMITH_TRACING=true
+   LANGSMITH_API_KEY=isi_key_langsmith
+   LANGSMITH_PROJECT=mbti-mas
    ```
+   Key LangSmith: https://smith.langchain.com → Settings → API Keys. Dengan 3 env var ini, setiap invoke graph otomatis ke-trace di dashboard (gak perlu ubah kode).
 
 ## Langkah 2 — `agents/explainer_agent.py`
 
@@ -69,14 +73,17 @@ print(explain_node({"mbti_type": "INTJ", "mbti_confidence": 0.99,
                                 "reasoning": "Analytical thinking dan problem solving"}]}))
 ```
 
-## Langkah 3 — Styling web + demo (lebih diprioritaskan daripada CLI)
+## Langkah 3 — Styling Streamlit + demo + screenshot LangSmith
 
-Rara bikin web dasar (`app.py` + `templates/`, lihat `RARA_PLAN.md` Langkah 4). Kamu ambil alih bagian tampilan & demo:
+Rara bikin app dasar (`app.py`, lihat `RARA_PLAN.md` Langkah 4). Kamu ambil alih tampilan & demo:
 
-1. **`templates/index.html`** — bikin enak dipandang: judul "Tes Kepribadian MBTI", progress bar, radio button gede buat Setuju/Netral/Tidak.
-2. **`templates/result.html`** — kartu hasil: badge tipe MBTI, bar confidence, list jurusan + persentase kecocokan, penjelasan, gambar diagram MAS.
-3. CSS boleh plain (satu file `static/style.css`) — yang penting: jelas, kontras, mobile-friendly, angka persentase gak kepotong.
-4. **Demo:** jalankan `app.py`, jalanin alur tes di browser sampe penjelasan muncul — ini yang ditunjukin ke dosen.
+1. **Styling Streamlit** (tetap di `app.py`, gak perlu CSS file):
+   - `st.set_page_config(...)` + emoji judul biar ramah
+   - `st.progress()` buat confidence & kecocokan jurusan
+   - `st.badge`/`st.markdown` buat badge tipe MBTI
+   - sidebar kecil: info kelompok + anggota
+2. **Demo:** `streamlit run app.py`, jalanin alur tes di browser sampe penjelasan muncul — ini yang ditunjukin ke dosen.
+3. **Screenshot LangSmith (bukti wajib buat laporan):** dari dashboard smith.langchain.com, buka satu trace invoke → screenshot tampilan node classifier → recommender → explainer berurutan. Ini bukti agen saling terhubung.
 
 CLI bonus (opsional, kalau sempat): `main.py` buat tes cepat tanpa browser — loop 60 soal di terminal, invoke graph, print hasil.
 
@@ -86,10 +93,11 @@ Struktur laporan:
 1. Studi kasus + nama kelompok & anggota
 2. Arsitektur MAS: diagram `outputs/graph.png` + peran tiap agen (1 paragraf per agen)
 3. Model klasifikasi: dataset, akurasi (lihat `models/eval_report.txt`), why LogReg
-4. Demo: screenshot web (halaman tes → hasil rekomendasi → penjelasan + diagram graph)
+4. Demo: screenshot Streamlit (halaman tes → hasil + diagram) + screenshot trace LangSmith
 5. Pembagian tugas anggota
 
 ## Definition of Done
 - [ ] `agents/explainer_agent.py` balikin penjelasan Bahasa Indonesia yang nyambung
-- [ ] Web jalan end-to-end (isi tes di browser → hasil + penjelasan tampil)
+- [ ] Web (Streamlit) jalan end-to-end (isi tes di browser → hasil + penjelasan tampil)
+- [ ] Trace LangSmith ke-record + screenshot buat laporan
 - [ ] Laporan lengkap + screenshot

@@ -9,12 +9,12 @@
 | Orang | Peran | Scope |
 |---|---|---|
 | **Ario** | ML Engineer | Fase 2 (train & evaluasi classifier) + Agen 1 Classifier |
-| **Rara** | Agent & Graph Dev | Agen 2 Recommender + Fase 4 (orkestrasi LangGraph + visualisasi graph.png) + Fase 5 (web UI: `app.py` + template) |
-| **Citra** | LLM & Docs | Agen 3 Explainer (prompt Gemini) + styling web + Fase 6 (laporan, demo) |
+| **Rara** | Agent & Graph Dev | Agen 2 Recommender + Fase 4 (orkestrasi LangGraph + visualisasi graph.png) + Fase 5 (Streamlit `app.py`) |
+| **Citra** | LLM & Docs | Agen 3 Explainer (prompt Gemini) + styling Streamlit + Fase 6 (laporan, demo, screenshot LangSmith trace) |
 
 Semua anggota: bantu tulis laporan bagian masing-masing + submit presensi ke LMS masing-masing.
 Workflow: 1 branch per orang, merge ke main lewat PR biar rapi.
-**Stack:** Python, LangChain, LangGraph, scikit-learn, Google Gemini
+**Stack:** Python, LangChain, LangGraph, LangSmith, Streamlit, scikit-learn, Google Gemini
 
 ## Konsep Sistem (3 agen)
 
@@ -87,11 +87,11 @@ AI_TASK/
 - [ ] Generate & simpan visualisasi graph → `outputs/graph.png` (WAJIB)
 - [ ] (Opsional nilai plus) node Router di depan → graph bercabang
 
-### Fase 5 — Web UI (biar visualisasi lebih dapet)
-- [ ] `app.py`: web sederhana pakai Flask — form kuesioner → submit → jalankan graph → tampil hasil
-- [ ] `templates/index.html`: halaman tes kepribadian (60 soal, jawaban -1/0/1)
-- [ ] `templates/result.html`: tipe MBTI + bar confidence, top-3 jurusan, penjelasan, dan gambar `outputs/graph.png`
-- [ ] Tambah `flask` ke `requirements.txt`
+### Fase 5 — Web UI pakai Streamlit + Observability LangSmith
+- [ ] Setup LangSmith tracing (WAJIB dari dosen): env vars di `.env` → setiap invoke graph ke-record di dashboard smith.langchain.com (bukti agen saling terhubung)
+- [ ] `app.py`: aplikasi Streamlit satu file — form kuesioner → submit → jalankan graph → tampil hasil
+- [ ] Halaman hasil: badge tipe MBTI + bar confidence, top-3 jurusan + kecocokan, penjelasan Agen 3, dan diagram node-edge (`draw_mermaid_png`) ditampilin di halaman
+- [ ] Tambah `streamlit` ke `requirements.txt`
 
 ### Fase 6 — Demo & Laporan
 - [ ] `main.py`: sesi interaktif — user jawab soal (subset ringkas boleh, misal 12 soal) → hasil rekomendasi

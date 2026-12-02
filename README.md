@@ -1,6 +1,6 @@
 # AI_TASK — Multi-Agent System (MAS): Rekomendasi Jurusan Berdasarkan MBTI
 
-Tugas Besar mata kuliah AI. Sistem MAS yang merekomendasikan jurusan kuliah berdasarkan tipe kepribadian MBTI, dibangun dengan **LangChain + LangGraph**.
+Tugas Besar mata kuliah AI. Sistem MAS yang merekomendasikan jurusan kuliah berdasarkan tipe kepribadian MBTI, dibangun dengan **LangChain + LangGraph** (tracing: **LangSmith**, UI: **Streamlit**).
 
 - **Kelompok:** MindTrio AI
 - **Anggota:** Ario, Rara, Citra
@@ -25,13 +25,20 @@ python3 -m venv .venv
 .venv/bin/python train_classifier.py   # latih model → folder models/ (±10 detik)
 ```
 
-Untuk Agen 3 (Citra): bikin file `.env` di root berisi `GOOGLE_API_KEY=...` (ambil di aistudio.google.com/apikey).
+Bikin file `.env` di root (tidak di-push):
+
+```
+GOOGLE_API_KEY=...          # aistudio.google.com/apikey (Agen 3)
+LANGSMITH_TRACING=true      # tracing agen di smith.langchain.com
+LANGSMITH_API_KEY=...
+LANGSMITH_PROJECT=mbti-mas
+```
 
 ## Cara Jalanin
 
 ```bash
 .venv/bin/python graph.py   # sanity check: jalankan pipeline 3 agen + generate outputs/graph.png
-.venv/bin/python app.py     # demo utama: web — isi tes kepribadian di browser → hasil rekomendasi
+.venv/bin/streamlit run app.py   # demo utama: Streamlit — isi tes di browser → hasil + diagram MAS
 ```
 
 ## Cara Pengerjaan (per anggota)
@@ -53,9 +60,7 @@ dataset/          # CSV MBTI + kuesioner (dari Kaggle)
 agents/           # kode 3 agen
 models/           # hasil train (di-generate, tidak di-push)
 outputs/          # graph.png + hasil demo (di-generate)
-templates/        # halaman web (index, result)
-static/           # CSS
 train_classifier.py   # Fase 2: training model
 graph.py              # Fase 4: orkestrasi LangGraph + visualisasi
-app.py                # Fase 5: web UI (Flask)
+app.py                # Fase 5: UI Streamlit
 ```

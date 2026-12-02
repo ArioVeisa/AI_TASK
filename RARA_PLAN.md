@@ -87,52 +87,65 @@ Jalankan: `.venv/bin/python graph.py` → cek `outputs/graph.png` muncul diagram
 - [ ] Push + bikin PR ke `main`
 - [ ] Setelah Citra selesai, ganti `explainer_placeholder` jadi `explain_node` dari `agents/explainer_agent.py`
 
-## Langkah 4 — Web UI (`app.py` + template)
+## Langkah 4 — Web UI Streamlit (`app.py`)
 
-Setelah graph.py jalan, bikin web biar demo-nya kebayakan (UI gak wajib, tapi bikin nilai plus):
+UI gak wajib tapi bikin demo lebih dapet. Satu file aja, gak perlu folder templates:
 
 ```bash
-.venv/bin/pip install flask
+.venv/bin/pip install streamlit
 ```
 
-tambah `flask` ke `requirements.txt` juga.
+tambah `streamlit` ke `requirements.txt` juga.
 
 **`app.py`:**
 ```python
-from flask import Flask, render_template, request
+import pandas as pd
+import streamlit as st
 from graph import build_graph
 
-app = Flask(__name__)
-graph_app = build_graph()
+st.set_page_config(page_title="MBTI → Jurusan", layout="centered")
+st.title("🎯 Tes Kepribadian MBTI → Rekomendasi Jurusan")
 
-@app.route("/")
-def index():
-    return render_template("index.html")  # form 60 soal di sini
+questions = pd.read_csv("dataset/mbti_questionnaire.csv")
+LABEL = {1: "Setuju", 0: "Netral", -1: "Tidak Setuju"}
 
-@app.route("/result", methods=["POST"])
-def result():
-    answers = [int(request.form.get(f"q{i}")) for i in range(1, 61)]
-    state = graph_app.invoke({"answers": answers})
-    return render_template("result.html", state=state)
+with st.form("tes"):
+    answers = []
+    for _, q in questions.iterrows():
+        v = st.radio(q["question"], (-1, 0, 1),
+                     format_func=lambda v: LABEL[v], horizontal=True,
+                     key=f"q{q['id']}")
+        answers.append(v)
+    submitted = st.form_submit_button("Lihat Hasil", use_container_width=True)
 
-if __name__ == "__main__":
-    app.run(debug=True)
+if submitted:
+    graph_app = build_graph()
+    with st.spinner("Agen-agen sedang bekerja... (lihat trace di LangSmith)"):
+        state = graph_app.invoke({"answers": answers})
+
+    st.subheader(f"Tipe kepribadianmu: {state['mbti_type']}")
+    st.progress(state["mbti_confidence"], text=f"confidence {state['mbti_confidence']:.0%}")
+
+    st.subheader("Rekomendasi jurusan")
+    for m in state["majors"]:
+        st.markdown(f"**{m['major']}** — kecocokan {m['confidence']:.0%}\n\n> {m['reasoning']}")
+
+    st.subheader("Penjelasan")
+    st.write(state["explanation"])  # muncul setelah Citra ganti placeholder
+
+    st.subheader("Diagram orkestrasi MAS")
+    st.image(graph_app.get_graph().draw_mermaid_png())
 ```
 
-**`templates/index.html`:** halaman tes — render 60 soal dari `dataset/mbti_questionnaire.csv`, tiap soal 3 pilihan radio (Setuju = 1, Netral = 0, Tidak = -1).
+Jalankan: `.venv/bin/streamlit run app.py` → buka browser otomatis.
 
-**`templates/result.html`:**
-- Kartu besar tipe MBTI (mis. `INTJ`) + progress bar confidence
-- List top-3 jurusan + bar kecocokan
-- Paragraf `explanation` dari Agen 3
-- `<img src="/outputs/graph.png">` — diagram MAS-nya, biar dosen lihat visualisasi node-edge langsung di web
+## Langkah 5 — Pastikan LangSmith nyatet
 
-Soal file soal bisa ditaruh di `app.py` via pandas pas startup.
-
-Jalankan: `.venv/bin/python app.py` → buka http://127.0.0.1:5000
+Selama env vars LangSmith ke-set (lihat README bagian setup), **setiap invoke otomatis ke-record** di smith.langchain.com — tiap node (classifier → recommender → explainer) keliatan sebagai run berurutan. Tes: jalankan app.py sekali, cek project di dashboard, screenshot buat laporan.
 
 ## Definition of Done
 - [ ] `graph.py` jalan end-to-end tanpa error
 - [ ] `outputs/graph.png` ada isinya (untuk laporan)
-- [ ] `app.py` jalan: isi tes di browser → hasil muncul di `/result`
+- [ ] `streamlit run app.py` jalan: isi tes di browser → hasil + diagram muncul
+- [ ] Invoke ke-record di LangSmith dashboard
 - [ ] Kalau diarahkan ke `explain_node` Citra, graph (dan web) tetap jalan
