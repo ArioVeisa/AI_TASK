@@ -45,9 +45,9 @@ LANGSMITH_PROJECT=mbti-mas
 
 | Siapa | Baca | Kerjakan |
 |---|---|---|
-| **Ario** (ML) | — | ✅ Selesai: `train_classifier.py` + `agents/classifier_agent.py` (Fase 2) |
-| **Rara** (Graph) | [`RARA_PLAN.md`](RARA_PLAN.md) | `agents/recommender_agent.py` + `graph.py` + visualisasi `graph.png` + web `app.py` |
-| **Citra** (LLM/Docs) | [`CITRA_PLAN.md`](CITRA_PLAN.md) | `agents/explainer_agent.py` + styling web + laporan + demo |
+| **Ario** (ML) | - | Selesai: model, 3 agen, graph, Streamlit, LangSmith |
+| **Rara** (Graph) | [`RARA_PLAN.md`](RARA_PLAN.md) | Enhancement: pelajari graph, test cabang, screenshot |
+| **Citra** (LLM/Docs) | [`CITRA_PLAN.md`](CITRA_PLAN.md) | Enhancement: aktifkan Gemini, rapikan UI, laporan |
 
 Rundown lengkap semua fase: [`ROADMAP.md`](ROADMAP.md).
 
