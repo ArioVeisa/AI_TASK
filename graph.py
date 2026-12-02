@@ -11,13 +11,45 @@ from agents.recommender_agent import recommender_node
 from agents.state import MASState
 
 
+MIN_CONFIDENCE = 0.5
+
+
+def validate_node(state: dict) -> dict:
+    a = state.get("answers", [])
+    if len(a) != 60 or any(v not in (-1, 0, 1) for v in a):
+        return {"error": "Jawaban harus 60 soal dengan nilai -1/0/1."}
+    return {}
+
+
+def reject_node(state: dict) -> dict:
+    return {"explanation": state["error"]}
+
+
+def low_confidence_node(state: dict) -> dict:
+    return {"error": "Keyakinan rendah", "explanation": "Hasil tes kurang meyakinkan, coba ulangi dengan jawaban lebih tegas."}
+
+
+def route_after_validate(state: dict) -> str:
+    return "reject" if state.get("error") else "classifier"
+
+
+def route_after_classify(state: dict) -> str:
+    return "recommender" if state["mbti_confidence"] >= MIN_CONFIDENCE else "low_confidence"
+
+
 def build_graph():
     g = StateGraph(MASState)
+    g.add_node("validator", validate_node)
+    g.add_node("reject", reject_node)
+    g.add_node("low_confidence", low_confidence_node)
     g.add_node("classifier", classify_node)
     g.add_node("recommender", recommender_node)
     g.add_node("explainer", explain_node)
-    g.add_edge(START, "classifier")
-    g.add_edge("classifier", "recommender")
+    g.add_edge(START, "validator")
+    g.add_conditional_edges("validator", route_after_validate, ["reject", "classifier"])
+    g.add_conditional_edges("classifier", route_after_classify, ["recommender", "low_confidence"])
+    g.add_edge("reject", END)
+    g.add_edge("low_confidence", END)
     g.add_edge("recommender", "explainer")
     g.add_edge("explainer", END)
     return g.compile()
@@ -32,6 +64,8 @@ if __name__ == "__main__":
     app = build_graph()
     out = app.invoke({"answers": [int(row[f"Q{i}"]) for i in range(1, 61)]})
     assert out["mbti_type"] == row["MBTI_Type"] and len(out["majors"]) == 3 and out["explanation"]
+    bad = app.invoke({"answers": [1, 2, 3]})
+    assert "mbti_type" not in bad and bad["error"]  # cabang reject jalan
     print(out["mbti_type"], [m["major"] for m in out["majors"]])
     Path("outputs").mkdir(exist_ok=True)
     Path("outputs/graph.mmd").write_text(app.get_graph().draw_mermaid())

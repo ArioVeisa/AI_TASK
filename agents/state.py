@@ -12,3 +12,4 @@ class MASState(TypedDict, total=False):
     mbti_scores: dict[str, float]  # probabilitas semua 16 tipe (Agen 1)
     majors: list[dict]          # hasil Agen 2: [{major, confidence, reasoning}, ...]
     explanation: str            # hasil Agen 3 (teks penjelasan buat user)
+    error: str                  # diisi kalau input invalid / confidence rendah

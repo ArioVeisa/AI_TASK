@@ -21,6 +21,9 @@ if submitted:
     graph_app = build_graph()
     with st.spinner("Agen bekerja..."):
         state = graph_app.invoke({"answers": answers})
+    if state.get("error"):
+        st.warning(state["explanation"])
+        st.stop()
     st.header(f"Tipe: {state['mbti_type']}")
     st.progress(state["mbti_confidence"], text=f"keyakinan {state['mbti_confidence']:.0%}")
     st.subheader("Rekomendasi jurusan")
