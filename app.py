@@ -5,42 +5,43 @@ import streamlit as st
 
 from graph import build_graph
 
-st.set_page_config(page_title="MBTI → Jurusan", page_icon="🎯", layout="centered")
+st.set_page_config(page_title="Tes kepribadian dan jurusan", layout="centered")
 
+# Serif untuk judul = nuansa konseling/cetak; satu aksen (terakota) dari theme di .streamlit/config.toml
 st.markdown(
     """
 <style>
-.block-container {max-width: 780px; padding-top: 2rem;}
-.hero {padding: 1.4rem 1.6rem; border-radius: 16px; margin-bottom: 1rem;
-       background: linear-gradient(135deg,#1e3a8a,#6d28d9); color: #fff;}
-.hero h1 {margin: 0; font-size: 1.7rem; color: #fff;}
-.hero p {margin: .3rem 0 0; opacity: .85;}
-.badge {display:inline-block; font-size: 3rem; font-weight: 800; letter-spacing: .15em;
-        padding: .2rem 1.2rem; border-radius: 14px; background:#6d28d9; color:#fff;}
-.card {border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: .9rem 1.1rem; margin-bottom: .7rem;}
-.card b {font-size: 1.05rem;}
-.rank {color:#6d28d9; font-weight:800; margin-right:.4rem;}
+.block-container {max-width: 760px; padding-top: 2.5rem;}
+h1, h2, h3, .mbti {font-family: Georgia, 'Times New Roman', serif; font-weight: 600;}
+h1 {font-size: 2rem; line-height: 1.2;}
+.mbti {font-size: 4.5rem; line-height: 1; color: #B4421F; letter-spacing: .06em;}
 </style>
-<div class="hero"><h1>🎯 Tes Kepribadian → Rekomendasi Jurusan</h1>
-<p>3 agen AI bekerja berurutan: Classifier → Recommender → Explainer</p></div>
 """,
     unsafe_allow_html=True,
 )
 
+st.title("Jurusan yang cocok untuk kepribadianmu")
+st.write(
+    "Jawab 60 pernyataan. Sistem menebak tipe MBTI dari jawabanmu, "
+    "lalu mencocokkannya ke tiga jurusan dari dataset."
+)
+
 with st.sidebar:
-    st.markdown("### MindTrio AI")
-    st.caption("Ario · Rara · Citra")
-    st.markdown("**Alur agen**\n\n1. Validator\n2. Classifier (sklearn)\n3. Recommender\n4. Explainer (Gemini)")
-    st.caption("Trace tiap run bisa dilihat di LangSmith.")
+    st.subheader("Kelompok MindTrio")
+    st.caption("Ario, Rara, Citra")
+    st.markdown(
+        "Urutan agen:\n\n1. Validator: cek jawaban\n2. Classifier: tebak tipe MBTI (sklearn)\n"
+        "3. Recommender: ambil 3 jurusan\n4. Explainer: tulis penjelasan"
+    )
+    st.caption("Setiap run tercatat di LangSmith.")
 
 questions = pd.read_csv("dataset/mbti_questionnaire.csv")
 LABEL = {-1: "Tidak setuju", 0: "Netral", 1: "Setuju"}
 DIMS = {"E/I": "Energi", "S/N": "Informasi", "T/F": "Keputusan", "J/P": "Gaya hidup"}
 
-st.write("Jawab jujur sesuai dirimu. Soal dibagi 4 bagian, geser tab untuk lanjut. Default **Netral**.")
-
 with st.form("tes"):
-    tabs = st.tabs([f"{d} · {n}" for d, n in DIMS.items()])
+    st.caption("Empat bagian, masing-masing 15 pernyataan. Pilihan awal Netral.")
+    tabs = st.tabs(list(DIMS.values()))
     ans = {}
     for tab, dim in zip(tabs, DIMS):
         with tab:
@@ -52,36 +53,33 @@ with st.form("tes"):
     submitted = st.form_submit_button("Lihat hasil", type="primary", use_container_width=True)
 
 if submitted:
-    answers = [ans[i] for i in sorted(ans)]
-    with st.spinner("Agen sedang bekerja..."):
-        state = build_graph().invoke({"answers": answers})
+    with st.spinner("Memproses jawabanmu"):
+        state = build_graph().invoke({"answers": [ans[i] for i in sorted(ans)]})
 
     if state.get("error"):
         st.warning(state["explanation"])
         st.stop()
 
     st.divider()
-    c1, c2 = st.columns([1, 2], vertical_alignment="center")
-    c1.markdown(f'<span class="badge">{state["mbti_type"]}</span>', unsafe_allow_html=True)
-    c2.metric("Keyakinan model", f"{state['mbti_confidence']:.0%}")
+    left, right = st.columns([1, 1], vertical_alignment="bottom")
+    left.caption("Tipe kepribadian")
+    left.markdown(f'<div class="mbti">{state["mbti_type"]}</div>', unsafe_allow_html=True)
+    right.metric("Keyakinan model", f"{state['mbti_confidence']:.0%}")
 
-    st.subheader("Rekomendasi jurusan")
+    st.subheader("Tiga jurusan yang cocok")
     for i, m in enumerate(state["majors"], 1):
-        st.markdown(
-            f'<div class="card"><span class="rank">#{i}</span><b>{m["major"]}</b>'
-            f' · kecocokan {m["confidence"]:.0%}<br><small>{m["reasoning"]}</small></div>',
-            unsafe_allow_html=True,
-        )
-        st.progress(m["confidence"])
+        with st.container(border=True):
+            st.markdown(f"**{i}. {m['major']}**")
+            st.progress(m["confidence"], text=f"Kecocokan {m['confidence']:.0%}")
+            st.caption(m["reasoning"])
 
     st.subheader("Penjelasan")
-    st.info(state["explanation"])
+    st.write(state["explanation"])
 
-    with st.expander("Peluang 5 tipe teratas"):
-        top = pd.Series(state["mbti_scores"]).nlargest(5)
-        st.bar_chart(top)
+    with st.expander("Peluang lima tipe teratas"):
+        st.bar_chart(pd.Series(state["mbti_scores"]).nlargest(5), color="#B4421F")
 
-    with st.expander("Diagram orkestrasi MAS", expanded=True):
+    with st.expander("Diagram alur agen", expanded=True):
         if os.path.exists("outputs/graph.png"):
             st.image("outputs/graph.png")
         else:
