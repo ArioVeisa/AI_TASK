@@ -7,3 +7,4 @@ langgraph
 langchain-google-genai
 python-dotenv
 joblib
+flask

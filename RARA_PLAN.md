@@ -87,7 +87,52 @@ Jalankan: `.venv/bin/python graph.py` → cek `outputs/graph.png` muncul diagram
 - [ ] Push + bikin PR ke `main`
 - [ ] Setelah Citra selesai, ganti `explainer_placeholder` jadi `explain_node` dari `agents/explainer_agent.py`
 
+## Langkah 4 — Web UI (`app.py` + template)
+
+Setelah graph.py jalan, bikin web biar demo-nya kebayakan (UI gak wajib, tapi bikin nilai plus):
+
+```bash
+.venv/bin/pip install flask
+```
+
+tambah `flask` ke `requirements.txt` juga.
+
+**`app.py`:**
+```python
+from flask import Flask, render_template, request
+from graph import build_graph
+
+app = Flask(__name__)
+graph_app = build_graph()
+
+@app.route("/")
+def index():
+    return render_template("index.html")  # form 60 soal di sini
+
+@app.route("/result", methods=["POST"])
+def result():
+    answers = [int(request.form.get(f"q{i}")) for i in range(1, 61)]
+    state = graph_app.invoke({"answers": answers})
+    return render_template("result.html", state=state)
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+**`templates/index.html`:** halaman tes — render 60 soal dari `dataset/mbti_questionnaire.csv`, tiap soal 3 pilihan radio (Setuju = 1, Netral = 0, Tidak = -1).
+
+**`templates/result.html`:**
+- Kartu besar tipe MBTI (mis. `INTJ`) + progress bar confidence
+- List top-3 jurusan + bar kecocokan
+- Paragraf `explanation` dari Agen 3
+- `<img src="/outputs/graph.png">` — diagram MAS-nya, biar dosen lihat visualisasi node-edge langsung di web
+
+Soal file soal bisa ditaruh di `app.py` via pandas pas startup.
+
+Jalankan: `.venv/bin/python app.py` → buka http://127.0.0.1:5000
+
 ## Definition of Done
 - [ ] `graph.py` jalan end-to-end tanpa error
 - [ ] `outputs/graph.png` ada isinya (untuk laporan)
-- [ ] Kalau diarahkan ke `explain_node` Citra, graph tetap jalan
+- [ ] `app.py` jalan: isi tes di browser → hasil muncul di `/result`
+- [ ] Kalau diarahkan ke `explain_node` Citra, graph (dan web) tetap jalan

@@ -30,8 +30,8 @@ Untuk Agen 3 (Citra): bikin file `.env` di root berisi `GOOGLE_API_KEY=...` (amb
 ## Cara Jalanin
 
 ```bash
-.venv/bin/python graph.py   # jalankan pipeline 3 agen + generate outputs/graph.png
-.venv/bin/python main.py    # demo interaktif: jawab kuesioner → rekomendasi jurusan
+.venv/bin/python graph.py   # sanity check: jalankan pipeline 3 agen + generate outputs/graph.png
+.venv/bin/python app.py     # demo utama: web — isi tes kepribadian di browser → hasil rekomendasi
 ```
 
 ## Cara Pengerjaan (per anggota)
@@ -39,8 +39,8 @@ Untuk Agen 3 (Citra): bikin file `.env` di root berisi `GOOGLE_API_KEY=...` (amb
 | Siapa | Baca | Kerjakan |
 |---|---|---|
 | **Ario** (ML) | — | ✅ Selesai: `train_classifier.py` + `agents/classifier_agent.py` (Fase 2) |
-| **Rara** (Graph) | [`RARA_PLAN.md`](RARA_PLAN.md) | `agents/recommender_agent.py` + `graph.py` + visualisasi `graph.png` |
-| **Citra** (LLM/Docs) | [`CITRA_PLAN.md`](CITRA_PLAN.md) | `agents/explainer_agent.py` + `main.py` + laporan |
+| **Rara** (Graph) | [`RARA_PLAN.md`](RARA_PLAN.md) | `agents/recommender_agent.py` + `graph.py` + visualisasi `graph.png` + web `app.py` |
+| **Citra** (LLM/Docs) | [`CITRA_PLAN.md`](CITRA_PLAN.md) | `agents/explainer_agent.py` + styling web + laporan + demo |
 
 Rundown lengkap semua fase: [`ROADMAP.md`](ROADMAP.md).
 
@@ -53,7 +53,9 @@ dataset/          # CSV MBTI + kuesioner (dari Kaggle)
 agents/           # kode 3 agen
 models/           # hasil train (di-generate, tidak di-push)
 outputs/          # graph.png + hasil demo (di-generate)
+templates/        # halaman web (index, result)
+static/           # CSS
 train_classifier.py   # Fase 2: training model
 graph.py              # Fase 4: orkestrasi LangGraph + visualisasi
-main.py               # Fase 5: demo interaktif
+app.py                # Fase 5: web UI (Flask)
 ```

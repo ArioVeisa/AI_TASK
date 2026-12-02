@@ -9,8 +9,8 @@
 | Orang | Peran | Scope |
 |---|---|---|
 | **Ario** | ML Engineer | Fase 2 (train & evaluasi classifier) + Agen 1 Classifier |
-| **Rara** | Agent & Graph Dev | Agen 2 Recommender + Fase 4 (orkestrasi LangGraph + visualisasi graph.png) |
-| **Citra** | LLM & Docs | Agen 3 Explainer (prompt Gemini) + Fase 5 (laporan, demo, screenshot) |
+| **Rara** | Agent & Graph Dev | Agen 2 Recommender + Fase 4 (orkestrasi LangGraph + visualisasi graph.png) + Fase 5 (web UI: `app.py` + template) |
+| **Citra** | LLM & Docs | Agen 3 Explainer (prompt Gemini) + styling web + Fase 6 (laporan, demo) |
 
 Semua anggota: bantu tulis laporan bagian masing-masing + submit presensi ke LMS masing-masing.
 Workflow: 1 branch per orang, merge ke main lewat PR biar rapi.
@@ -87,7 +87,13 @@ AI_TASK/
 - [ ] Generate & simpan visualisasi graph → `outputs/graph.png` (WAJIB)
 - [ ] (Opsional nilai plus) node Router di depan → graph bercabang
 
-### Fase 5 — Demo & Laporan
+### Fase 5 — Web UI (biar visualisasi lebih dapet)
+- [ ] `app.py`: web sederhana pakai Flask — form kuesioner → submit → jalankan graph → tampil hasil
+- [ ] `templates/index.html`: halaman tes kepribadian (60 soal, jawaban -1/0/1)
+- [ ] `templates/result.html`: tipe MBTI + bar confidence, top-3 jurusan, penjelasan, dan gambar `outputs/graph.png`
+- [ ] Tambah `flask` ke `requirements.txt`
+
+### Fase 6 — Demo & Laporan
 - [ ] `main.py`: sesi interaktif — user jawab soal (subset ringkas boleh, misal 12 soal) → hasil rekomendasi
 - [ ] Screenshot visualisasi graph + contoh output
 - [ ] Tulis laporan: arsitektur MAS, peran tiap agen, akurasi model, flow diagram

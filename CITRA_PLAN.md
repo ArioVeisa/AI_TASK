@@ -69,14 +69,16 @@ print(explain_node({"mbti_type": "INTJ", "mbti_confidence": 0.99,
                                 "reasoning": "Analytical thinking dan problem solving"}]}))
 ```
 
-## Langkah 3 — `main.py` (demo interaktif)
+## Langkah 3 — Styling web + demo (lebih diprioritaskan daripada CLI)
 
-Bikin sesi di terminal:
-1. Loop 60 soal dari `dataset/mbti_questionnaire.csv` (tampilkan teks soalnya, terima jawaban `-1/0/1`, boleh terima `y/n/s` lalu map ke nilai).
-2. Panggil `app.invoke({"answers": [...]})` dari `graph.py` (Rara).
-3. Print hasil: tipe MBTI + confidence, top-3 jurusan, lalu `explanation`.
+Rara bikin web dasar (`app.py` + `templates/`, lihat `RARA_PLAN.md` Langkah 4). Kamu ambil alih bagian tampilan & demo:
 
-Kalau mau nilai plus: tawarkan tes ringkas (12 soal, 3 per dimensi E/I-S/N-T/F-J/P).
+1. **`templates/index.html`** — bikin enak dipandang: judul "Tes Kepribadian MBTI", progress bar, radio button gede buat Setuju/Netral/Tidak.
+2. **`templates/result.html`** — kartu hasil: badge tipe MBTI, bar confidence, list jurusan + persentase kecocokan, penjelasan, gambar diagram MAS.
+3. CSS boleh plain (satu file `static/style.css`) — yang penting: jelas, kontras, mobile-friendly, angka persentase gak kepotong.
+4. **Demo:** jalankan `app.py`, jalanin alur tes di browser sampe penjelasan muncul — ini yang ditunjukin ke dosen.
+
+CLI bonus (opsional, kalau sempat): `main.py` buat tes cepat tanpa browser — loop 60 soal di terminal, invoke graph, print hasil.
 
 ## Langkah 4 — Laporan & Demo
 
@@ -84,10 +86,10 @@ Struktur laporan:
 1. Studi kasus + nama kelompok & anggota
 2. Arsitektur MAS: diagram `outputs/graph.png` + peran tiap agen (1 paragraf per agen)
 3. Model klasifikasi: dataset, akurasi (lihat `models/eval_report.txt`), why LogReg
-4. Demo: screenshot sesi `main.py` (input kuesioner → hasil rekomendasi → penjelasan)
+4. Demo: screenshot web (halaman tes → hasil rekomendasi → penjelasan + diagram graph)
 5. Pembagian tugas anggota
 
 ## Definition of Done
 - [ ] `agents/explainer_agent.py` balikin penjelasan Bahasa Indonesia yang nyambung
-- [ ] `main.py` jalan end-to-end (soal → rekomendasi → penjelasan)
+- [ ] Web jalan end-to-end (isi tes di browser → hasil + penjelasan tampil)
 - [ ] Laporan lengkap + screenshot
