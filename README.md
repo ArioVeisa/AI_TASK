@@ -1,66 +1,51 @@
-# AI_TASK — Multi-Agent System (MAS): Rekomendasi Jurusan Berdasarkan MBTI
+# MindTrio AI: Lembar pilihan jurusan
 
-Tugas Besar mata kuliah AI. Sistem MAS yang merekomendasikan jurusan kuliah berdasarkan tipe kepribadian MBTI, dibangun dengan **LangChain + LangGraph** (tracing: **LangSmith**, UI: **Streamlit**).
+Tugas besar AI oleh Ario, Rara, dan Citra. Pengguna mengisi 60 pernyataan. LangGraph mengatur tiga agen yang memprediksi tipe MBTI, mengambil tiga kandidat jurusan, dan menjelaskan hasilnya. Streamlit menampilkan hasil dan ide eksplorasi setelah soal terakhir. Diagram node-edge dapat dilihat di LangSmith Studio.
 
-- **Kelompok:** MindTrio AI
-- **Anggota:** Ario, Rara, Citra
-- **Dataset:** [MBTI Rekomendasi Jurusan](https://www.kaggle.com/datasets/naufalgibran98/mbti-rekomendasi-jurusan-berdasarkan-kepribadian) (3488 baris, 60 soal kuesioner, 16 tipe MBTI, 10 jurusan)
-
-## Arsitektur (3 agen)
-
-```
-START ─► [ Agen 1: MBTI Classifier ] ─► [ Agen 2: Major Recommender ] ─► [ Agen 3: Explainer ] ─► END
-          sklearn, 60 jawaban →          lookup dataset → top-3          Gemini → penjelasan
-          tipe MBTI + confidence          jurusan + skor                 buat siswa
-```
-
-- Agen 1 = **model AI services (klasifikasi)** — penuhi syarat wajib tugas
-- Visualisasi node-edge: `outputs/graph.png` (auto-generate dari LangGraph) — syarat wajib
-
-## Setup (sekali, setelah clone)
+## Jalankan dari folder proyek
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python train_classifier.py   # latih model → folder models/ (±10 detik)
+.venv/bin/python train_classifier.py
+.venv/bin/python graph.py
+.venv/bin/streamlit run app.py --server.address 127.0.0.1
 ```
 
-Bikin file `.env` di root (tidak di-push):
+Buka <http://localhost:8501>. `graph.py` membuat `outputs/graph.png` jika layanan render Mermaid dapat dijangkau. Jika tidak, Streamlit tetap menampilkan sumber diagram Mermaid.
 
-```
-GOOGLE_API_KEY=...          # aistudio.google.com/apikey (Agen 3)
-LANGSMITH_TRACING=true      # tracing agen di smith.langchain.com
-LANGSMITH_API_KEY=...
+Untuk diagram interaktif di Studio, jalankan `.venv/bin/langgraph dev --port 2024` dan buka [LangSmith Studio](https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024).
+
+## Alur dan hasil
+
+- **Validator:** memastikan ada 60 jawaban bernilai `-1`, `0`, atau `1`. Jika tidak valid, jalur `reject` berhenti tanpa prediksi.
+- **Agen 1:** memprediksi MBTI. Jika keyakinan di bawah 50%, jalur `low_confidence` berhenti tanpa rekomendasi.
+- **Agen 2:** mengambil tiga kandidat dari dataset sesuai tipe MBTI.
+- **Agen 3:** menjelaskan hasil lewat model kompatibel OpenAI jika dikonfigurasi dan berhasil; jika tidak, memakai template. Sumbernya terlihat di hasil.
+
+Streamlit membedakan jawaban kosong dari Netral. Hasil pengiriman terakhir tetap tampil saat antarmuka dimuat ulang dalam sesi yang sama. Skor jurusan berasal dari dataset, bukan peluang sukses kuliah.
+
+## Model penjelasan dan LangSmith
+
+Isi hanya layanan yang mau dipakai dalam `.env` lokal. Jangan kirim token lewat chat atau commit ke Git.
+
+```dotenv
+LLM_BASE_URL=https://rutaau4.abc-tunnel.us/v1
+LLM_MODEL=cx/gpt-6-luna
+LLM_API_KEY=
+LANGSMITH_TRACING=false
+LANGSMITH_API_KEY=
 LANGSMITH_PROJECT=mbti-mas
 ```
 
-## Cara Jalanin
+Isi `LLM_API_KEY` dengan token untuk endpoint tersebut, bukan token LangSmith. Agen 3 mengirim tipe MBTI dan daftar kandidat jurusan, bukan nama atau jawaban kuesioner. Untuk demo LangSmith, set `LANGSMITH_TRACING=true` dengan token baru dan pakai data contoh. Trace dapat menyimpan jawaban dan keluaran. Buka **Tracing → mbti-mas** untuk melihat langkah eksekusi. Diagram struktur ada di Studio atau Streamlit. `.langgraph_api/` adalah penyimpanan lokal Studio, jangan di-commit.
+
+## Evaluasi dan tes
 
 ```bash
-.venv/bin/python graph.py   # sanity check: jalankan pipeline 3 agen + generate outputs/graph.png
-.venv/bin/streamlit run app.py   # demo utama: Streamlit — isi tes di browser → hasil + diagram MAS
+.venv/bin/python -m unittest discover -s tests
 ```
 
-## Cara Pengerjaan (per anggota)
+Data: [MBTI Rekomendasi Jurusan](https://www.kaggle.com/datasets/naufalgibran98/mbti-rekomendasi-jurusan-berdasarkan-kepribadian), 3.488 baris, 60 fitur jawaban, 16 tipe. Model dipilih dengan validasi silang lima lipatan pada data latih berdasarkan macro-F1, lalu model terpilih diuji pada 698 baris terpisah. Hasil tersimpan di `models/eval_report.txt`. Skor pada dataset ini tidak membuktikan ketepatan pada siswa nyata.
 
-| Siapa | Baca | Kerjakan |
-|---|---|---|
-| **Ario** (ML) | - | Selesai: model, 3 agen, graph, Streamlit, LangSmith |
-| **Rara** (Graph) | [`RARA_PLAN.md`](RARA_PLAN.md) | Enhancement: pelajari graph, test cabang, screenshot |
-| **Citra** (LLM/Docs) | [`CITRA_PLAN.md`](CITRA_PLAN.md) | Enhancement: aktifkan Gemini, rapikan UI, laporan |
-
-Rundown lengkap semua fase: [`ROADMAP.md`](ROADMAP.md).
-
-**Alur kerja git:** setiap orang kerja di branch sendiri (`rara/graph`, `citra/explainer`), push ke branch itu, lalu merge ke `main` lewat Pull Request. Jangan commit langsung ke `main`.
-
-## Struktur Repo
-
-```
-dataset/          # CSV MBTI + kuesioner (dari Kaggle)
-agents/           # kode 3 agen
-models/           # hasil train (di-generate, tidak di-push)
-outputs/          # graph.png + hasil demo (di-generate)
-train_classifier.py   # Fase 2: training model
-graph.py              # Fase 4: orkestrasi LangGraph + visualisasi
-app.py                # Fase 5: UI Streamlit
-```
+Pembagian demo dan cek akhir ada di [ROADMAP.md](ROADMAP.md), [RARA_PLAN.md](RARA_PLAN.md), dan [CITRA_PLAN.md](CITRA_PLAN.md).

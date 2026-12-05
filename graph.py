@@ -16,9 +16,9 @@ MIN_CONFIDENCE = 0.5
 
 def validate_node(state: dict) -> dict:
     a = state.get("answers", [])
-    if len(a) != 60 or any(v not in (-1, 0, 1) for v in a):
+    if not isinstance(a, list) or len(a) != 60 or any(type(v) is not int or v not in (-1, 0, 1) for v in a):
         return {"error": "Jawaban harus 60 soal dengan nilai -1/0/1."}
-    return {}
+    return {"error": ""}
 
 
 def reject_node(state: dict) -> dict:

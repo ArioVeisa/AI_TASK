@@ -12,5 +12,10 @@ def recommend(mbti_type: str) -> list[dict]:
     ]
 
 
+MAJOR_OPTIONS = sorted({name for i in (1, 2, 3) for name in _df[f"Major_{i}"]})
+
+
 def recommender_node(state: dict) -> dict:
-    return {"majors": recommend(state["mbti_type"])}
+    majors = recommend(state["mbti_type"])
+    preferred = state.get("preferred_major")
+    return {"majors": sorted(majors, key=lambda item: item["major"] != preferred)}
