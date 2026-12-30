@@ -239,7 +239,7 @@ else:
     estimate = not own_type and state["mbti_confidence"] < CLEAR_CONFIDENCE
     result_label = "Tipe pilihanmu" if own_type else "Perkiraan tipe MBTI" if estimate else "Prediksi tipe MBTI"
     with st.container(key="result_banner"):
-        st.header(f"{result_label}: {state['mbti_type']}")
+        st.header(f"{result_label}: {state['mbti_type']}", anchor=False)
         letters = "".join(f'<div style="--i:{i}"><strong>{letter}</strong><span>{LETTERS[letter]}</span></div>'
                           for i, letter in enumerate(state["mbti_type"]))
         st.html(f'<div class="type-reveal" aria-hidden="true"><div class="type-letters">{letters}</div>'
@@ -251,7 +251,7 @@ else:
         else:
             st.caption(f"Keyakinan model: {state['mbti_confidence']:.0%}. Ini bukan ukuran kepastian kepribadian.")
     with st.container(key="result_body"):
-        st.subheader("Tiga jurusan untuk dieksplorasi")
+        st.subheader("Tiga jurusan untuk dieksplorasi", anchor=False)
         st.write("Buka tiap jurusan untuk melihat alasan dari dataset dan ide untuk mencari tahu lebih lanjut.")
         for rank, major in enumerate(state["majors"]):
             with st.expander(major["major"], expanded=rank == 0):
@@ -270,7 +270,7 @@ else:
                     st.button(f"Lihat jurusan {mbti} ({scores[mbti]:.0%})", key=f"choose_{mbti}",
                               on_click=choose_type, args=(mbti,))
             show_lean()
-        st.subheader("Ide dan pertimbangan")
+        st.subheader("Ide dan pertimbangan", anchor=False)
         st.write(state["explanation"])
         source = state.get("explanation_source", "template")
         if source == "template":
