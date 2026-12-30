@@ -15,7 +15,7 @@ SYSTEM_PROMPT = (
 
 def explain_node(state: dict) -> dict:
     majors = "\n".join(f"- {m['major']}: {m['reasoning']}" for m in state["majors"])
-    template = f"Pilihan untuk dipertimbangkan berdasarkan prediksi {state['mbti_type']}:\n\n{majors}"
+    template = f"Pilihan untuk dipertimbangkan berdasarkan tipe {state['mbti_type']}:\n\n{majors}"
     api_key = os.getenv("LLM_API_KEY")
     base_url = os.getenv("LLM_BASE_URL")
     model = os.getenv("LLM_MODEL")

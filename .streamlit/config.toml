@@ -1,13 +1,11 @@
+[client]
+toolbarMode = "minimal"
+
 [theme]
 base = "light"
-primaryColor = "#244C83"
-backgroundColor = "#FAF9F5"
-secondaryBackgroundColor = "#EDEFEF"
-textColor = "#202B37"
-
-[theme.dark]
-primaryColor = "#A9C8F0"
-backgroundColor = "#18212D"
-secondaryBackgroundColor = "#243345"
-textColor = "#F3F5F7"
-font = "sans serif"
+primaryColor = "#2F2148"
+backgroundColor = "#ECD9DD"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2F2148"
+borderColor = "#A394AE"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap, sans-serif"

@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-models/
 outputs/
 .langgraph_api/
 .env

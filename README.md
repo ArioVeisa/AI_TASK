@@ -16,10 +16,15 @@ Buka <http://localhost:8501>. `graph.py` membuat `outputs/graph.png` jika layana
 
 Untuk diagram interaktif di Studio, jalankan `.venv/bin/langgraph dev --port 2024` dan buka [LangSmith Studio](https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024).
 
+## Tampilan
+
+`landing.py` berisi halaman depan dan karakter tiga agen (Penebak, Pencari, Penjelas). Jawaban pertama di halaman depan ikut terbawa ke kuesioner. Setelah soal terakhir, `relay()` menayangkan ulang kerja ketiga agen memakai jawaban, tipe, dan jurusan asli. Temponya diperlambat, minimal `RELAY_SECONDS` detik. Gaya dan animasi ada di `style.css`. Animasi selalu aktif, kecuali sistem pengguna meminta pengurangan gerak.
+
 ## Alur dan hasil
 
 - **Validator:** memastikan ada 60 jawaban bernilai `-1`, `0`, atau `1`. Jika tidak valid, jalur `reject` berhenti tanpa prediksi.
-- **Agen 1:** memprediksi MBTI. Jika keyakinan di bawah 50%, jalur `low_confidence` berhenti tanpa rekomendasi.
+- **Tipe sudah diketahui:** isi `known_type`, misalnya `INTJ`. Validator memeriksa tipenya, lalu langsung ke Agen 2 tanpa Agen 1.
+- **Agen 1:** memprediksi MBTI. Jika keyakinan di bawah 10%, misalnya semua jawaban netral, jalur `low_confidence` berhenti tanpa rekomendasi. Pada keyakinan 10% sampai di bawah 50%, Streamlit menandai hasil sebagai perkiraan dan menawarkan dua tipe terdekat lainnya.
 - **Agen 2:** mengambil tiga kandidat dari dataset sesuai tipe MBTI.
 - **Agen 3:** menjelaskan hasil lewat model kompatibel OpenAI jika dikonfigurasi dan berhasil; jika tidak, memakai template. Sumbernya terlihat di hasil.
 

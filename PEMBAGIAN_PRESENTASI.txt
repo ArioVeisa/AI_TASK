@@ -1,0 +1,68 @@
+PEMBAGIAN PRESENTASI MINDTRIO AI
+Anggota: Ario, Rara, Citra
+
+Urutan: Ario → Rara → Citra
+
+==================================================
+1. ARIO — PEMBUKAAN, DATASET, DAN PREDIKSI MBTI
+==================================================
+
+Yang dijelaskan:
+- Masalah dan tujuan: membantu siswa mengeksplorasi pilihan jurusan berdasarkan jawaban kuesioner.
+- Input: 60 pernyataan dengan jawaban setuju, netral, atau tidak setuju.
+- Dataset: 3.488 baris, 60 fitur jawaban, dan 16 tipe MBTI.
+- Agen classifier menggunakan model machine learning untuk memprediksi tipe MBTI dan tingkat keyakinannya.
+- Pelatihan membandingkan Logistic Regression dan Random Forest melalui validasi silang. Model terpilih diuji pada data uji terpisah.
+- Prediksi MBTI bukan diagnosis psikologis atau penentu mutlak pilihan jurusan.
+
+Contoh narasi:
+“Proyek kami bernama MindTrio AI. Tujuannya membantu siswa mendapat gambaran awal jurusan yang bisa dieksplorasi. Pengguna mengisi 60 pernyataan, lalu model machine learning memprediksi salah satu dari 16 tipe MBTI. Model juga menghasilkan tingkat keyakinan. Hasil ini merupakan bahan pertimbangan, bukan keputusan akhir.”
+
+Yang ditunjukkan: halaman awal dan kuesioner; jika perlu, tunjukkan train_classifier.py dan laporan models/eval_report.txt.
+
+Transisi: “Setelah mengetahui cara prediksi MBTI, Rara akan menjelaskan alur agen dan cara sistem menangani hasilnya.”
+
+==================================================
+2. RARA — ALUR LANGGRAPH DAN REKOMENDASI JURUSAN
+==================================================
+
+Yang dijelaskan:
+- LangGraph mengatur urutan kerja tiga agen: classifier, recommender, dan explainer.
+- Validator memeriksa bahwa input berisi tepat 60 jawaban dengan nilai -1, 0, atau 1. Input tidak valid ditolak.
+- Classifier memprediksi MBTI. Jika keyakinan kurang dari 50%, proses berhenti tanpa rekomendasi.
+- Recommender mengambil tiga kandidat jurusan dari dataset sesuai tipe MBTI.
+- Recommender mengambil data yang sudah tersedia; bagian ini bukan model AI yang melatih atau memprediksi jurusan secara terpisah.
+- LangSmith Studio dapat menampilkan diagram alur dan trace eksekusi jika dikonfigurasi.
+
+Contoh narasi:
+“Sistem kami menggunakan LangGraph untuk mengatur tiga agen. Jawaban diperiksa terlebih dahulu, kemudian classifier memprediksi MBTI. Jika tingkat keyakinan minimal 50 persen, recommender mengambil tiga kandidat jurusan dari dataset, lalu explainer menyiapkan penjelasannya. Jika input tidak valid atau keyakinan terlalu rendah, proses tidak dilanjutkan ke rekomendasi.”
+
+Yang ditunjukkan: diagram graph; jika Studio tersedia, tunjukkan jalur normal dan jalur input tidak valid. Jalur keyakinan rendah dapat dijelaskan lewat diagram.
+
+Transisi: “Setelah kandidat jurusan tersedia, Citra akan menunjukkan penjelasan hasil dan demonstrasi aplikasi.”
+
+==================================================
+3. CITRA — PENJELASAN AI, DEMO, DAN PENUTUP
+==================================================
+
+Yang dijelaskan:
+- Agen explainer dapat memakai LLM untuk menjelaskan setiap kandidat jurusan, contoh kegiatan belajar, dan ide eksplorasi.
+- LLM hanya dipakai jika konfigurasi tersedia dan panggilan berhasil. Jika tidak, sistem memakai template; sumber penjelasan ditampilkan pada hasil.
+- Streamlit menyediakan antarmuka untuk menjawab kuesioner dan melihat hasil.
+- Demo: isi 60 jawaban contoh, lalu tunjukkan prediksi MBTI, kandidat jurusan, dan sumber penjelasan. Jika keyakinan rendah, sistem meminta pengguna mengulang dan tidak menampilkan rekomendasi.
+- Kesimpulan: ada tiga agen dalam alur, tetapi penggunaan model AI ada pada classifier dan, jika aktif, LLM di explainer.
+- Siswa tetap perlu membandingkan minat, kurikulum, biaya, dan prospek dari sumber resmi sebelum memilih jurusan.
+
+Contoh narasi:
+“Pada tahap terakhir, agen explainer menjelaskan kandidat jurusan. Jika model bahasa tersedia dan berhasil dihubungi, penjelasan dibuat oleh LLM. Jika tidak, aplikasi tetap menampilkan template dari dataset. Hasil ini membantu eksplorasi awal, tetapi siswa tetap perlu mencari informasi dari sumber resmi dan mempertimbangkan kondisi masing-masing.”
+
+Penutup:
+“Kesimpulannya, MindTrio menggabungkan prediksi MBTI, pengambilan kandidat dari dataset, dan penjelasan hasil dalam satu alur. Terima kasih, kami siap menjawab pertanyaan.”
+
+==================================================
+CATATAN SEBELUM PRESENTASI
+==================================================
+- Siapkan jawaban contoh dan coba demo sebelum presentasi; pastikan hasil memenuhi ambang keyakinan jika ingin memperlihatkan rekomendasi.
+- Pastikan koneksi dan konfigurasi LLM siap jika ingin menunjukkan penjelasan dari model. Jika tidak, jelaskan bahwa aplikasi memakai template.
+- Jangan menampilkan token atau isi file .env.
+- Jangan menyebut skor jurusan sebagai peluang sukses kuliah. Evaluasi pada dataset belum membuktikan akurasi pada siswa nyata.

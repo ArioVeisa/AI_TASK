@@ -12,6 +12,7 @@ def recommend(mbti_type: str) -> list[dict]:
     ]
 
 
+MBTI_TYPES = list(_df.index)
 MAJOR_OPTIONS = sorted({name for i in (1, 2, 3) for name in _df[f"Major_{i}"]})
 
 

@@ -1,0 +1,28 @@
+n_samples=3488, n_classes=16
+LogisticRegression: CV macro-F1=1.0000
+RandomForest: CV macro-F1=1.0000
+
+Model terpilih: LogisticRegression
+Data uji (698 baris): accuracy=1.0000, macro-F1=1.0000
+              precision    recall  f1-score   support
+
+        ENFJ       1.00      1.00      1.00        43
+        ENFP       1.00      1.00      1.00        43
+        ENTJ       1.00      1.00      1.00        44
+        ENTP       1.00      1.00      1.00        44
+        ESFJ       1.00      1.00      1.00        44
+        ESFP       1.00      1.00      1.00        43
+        ESTJ       1.00      1.00      1.00        44
+        ESTP       1.00      1.00      1.00        44
+        INFJ       1.00      1.00      1.00        44
+        INFP       1.00      1.00      1.00        44
+        INTJ       1.00      1.00      1.00        44
+        INTP       1.00      1.00      1.00        43
+        ISFJ       1.00      1.00      1.00        44
+        ISFP       1.00      1.00      1.00        43
+        ISTJ       1.00      1.00      1.00        43
+        ISTP       1.00      1.00      1.00        44
+
+    accuracy                           1.00       698
+   macro avg       1.00      1.00      1.00       698
+weighted avg       1.00      1.00      1.00       698

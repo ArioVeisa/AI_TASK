@@ -7,14 +7,19 @@ from langgraph.graph import END, START, StateGraph
 
 from agents.classifier_agent import classify_node
 from agents.explainer_agent import explain_node
-from agents.recommender_agent import recommender_node
+from agents.recommender_agent import MBTI_TYPES, recommender_node
 from agents.state import MASState
 
 
-MIN_CONFIDENCE = 0.5
+MIN_CONFIDENCE = 0.1  # semua netral = 6% (1 dari 16 tipe), satu jawaban tegas = maks 9%
 
 
 def validate_node(state: dict) -> dict:
+    known = state.get("known_type")
+    if known:
+        if known not in MBTI_TYPES:
+            return {"error": "Tipe MBTI tidak dikenal."}
+        return {"error": "", "mbti_type": known}
     a = state.get("answers", [])
     if not isinstance(a, list) or len(a) != 60 or any(type(v) is not int or v not in (-1, 0, 1) for v in a):
         return {"error": "Jawaban harus 60 soal dengan nilai -1/0/1."}
@@ -30,7 +35,9 @@ def low_confidence_node(state: dict) -> dict:
 
 
 def route_after_validate(state: dict) -> str:
-    return "reject" if state.get("error") else "classifier"
+    if state.get("error"):
+        return "reject"
+    return "recommender" if state.get("known_type") else "classifier"
 
 
 def route_after_classify(state: dict) -> str:
@@ -46,7 +53,7 @@ def build_graph():
     g.add_node("recommender", recommender_node)
     g.add_node("explainer", explain_node)
     g.add_edge(START, "validator")
-    g.add_conditional_edges("validator", route_after_validate, ["reject", "classifier"])
+    g.add_conditional_edges("validator", route_after_validate, ["reject", "classifier", "recommender"])
     g.add_conditional_edges("classifier", route_after_classify, ["recommender", "low_confidence"])
     g.add_edge("reject", END)
     g.add_edge("low_confidence", END)

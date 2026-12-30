@@ -1,0 +1,366 @@
+/* Palet: rose (bingkai), plum (teks/aksi), periwinkle (panel), coral (aksen). */
+:root {
+  --rose: #ecd9dd; --paper: #fffafa; --plum: #2f2148; --muted: #62546f;
+  --peri: #5a69ad; --coral: #c9473f; --mauve: #8b4a63; --line: #2f214826;
+}
+html {scroll-behavior: smooth;}
+[data-testid="stHeader"] {display: none;}
+[data-testid="stMain"] {overflow-x: hidden;} /* confetti boleh terbang keluar layar tanpa memunculkan scroll samping */
+.block-container {max-width: 1200px; padding: clamp(.75rem, 2.5vw, 2rem) clamp(.75rem, 3vw, 2rem) 2rem;}
+.stApp h1, .stApp h2, .stApp h3 {letter-spacing: -.025em; text-wrap: balance; color: inherit;}
+.stApp p {text-wrap: pretty;}
+
+/* Tombol dan fokus */
+.stButton button {min-height: 48px; padding-inline: 1.35rem; border-radius: .85rem; font-weight: 600; transition: background-color .15s, border-color .15s, transform .15s;}
+.stButton button p {font-weight: 600;}
+.stButton button:enabled {cursor: pointer;}
+.stButton button:enabled:active {transform: scale(.97);}
+.stButton button:disabled {cursor: not-allowed; opacity: .6;}
+.stButton button[kind="primary"]:enabled {background: var(--plum); border-color: var(--plum); color: #fff;}
+.stButton button[kind="primary"]:enabled:hover {background: #4a3570; border-color: #4a3570;}
+.stButton button[kind="secondary"]:enabled {background: #fff; border-color: #2f214855; color: var(--plum);}
+.stButton button[kind="secondary"]:enabled:hover {background: #f3e6e9; border-color: var(--plum);}
+.stButton button:focus-visible, .stApp a:focus-visible, .stApp summary:focus-visible {outline: 3px solid var(--plum); outline-offset: 3px; box-shadow: 0 0 0 3px #fff;}
+.stApp summary {min-height: 48px; cursor: pointer;}
+
+/* Panel gradient: motif yang dipakai di hero, sisi soal, dan hasil */
+.st-key-hero, [class*="st-key-rail_"], .st-key-result_banner {
+  --x: 30%; --y: 40%; --base: var(--peri); --hot: var(--coral); --deep: var(--plum);
+  color: #fff; border-radius: 1.75rem;
+  background:
+    radial-gradient(65% 75% at var(--x) var(--y), var(--hot), transparent 75%),
+    radial-gradient(60% 75% at 88% 35%, var(--deep), transparent 80%),
+    linear-gradient(160deg, var(--base), var(--mauve));
+}
+.st-key-rail_1 {--x: 90%; --y: 95%; --deep: #3d4a8c;}
+.st-key-rail_2 {--x: 10%; --y: 100%; --base: var(--plum);}
+.st-key-rail_3 {--x: 80%; --y: 10%; --base: var(--mauve); --deep: var(--peri);}
+
+/* Hero */
+.st-key-hero {position: relative; padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 4vw, 3rem) 0; gap: 0;}
+.st-key-hero_nav {position: relative; z-index: 2; flex-wrap: nowrap;}
+.nav {display: flex; align-items: center; gap: 1.75rem;}
+.wordmark {margin-right: 1rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em;}
+.stApp .nav a {display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: .95rem; text-decoration: none;}
+.stApp .nav a:hover {text-decoration: underline; text-underline-offset: .35em;}
+.hero-copy {max-width: 46rem; margin: clamp(1.5rem, 4vh, 3rem) auto .5rem; text-align: center;}
+.hero-copy h1 span {display: inline-block; animation: word .7s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 70ms) backwards;}
+.stApp .hero-copy h1 {padding: 0; font-size: clamp(2.1rem, 5.2vw, 3.7rem); font-weight: 600; line-height: 1.08;}
+.hero-copy p {max-width: 34rem; margin: 1.25rem auto 0; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6;}
+.st-key-hero_card {position: relative; z-index: 2; width: min(100%, 35rem); margin-inline: auto; padding: 1.75rem; gap: 1.1rem; border-radius: 1.75rem; background: #fff; color: var(--plum); outline: 1.5px dashed #2f214877; outline-offset: -.75rem;}
+.st-key-hero_card .card-hint {margin: .25rem 0 .5rem; color: var(--muted); font-size: .9rem; text-align: center;}
+.st-key-hero_card .card-question {margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 600; line-height: 1.35; text-align: center;}
+.st-key-hero_answers button {padding-inline: .5rem;}
+.stApp .st-key-hero_card .card-hint a {display: inline-flex; align-items: center; min-height: 44px; color: var(--plum); font-weight: 600; text-underline-offset: .25em;}
+.hero-number {position: relative; height: clamp(8rem, 17vw, 13rem); margin-top: 1.5rem; overflow: hidden; text-align: center;}
+.hero-number strong {display: block; font-size: clamp(11rem, 25vw, 19rem); font-weight: 600; line-height: .95; letter-spacing: -.08em;}
+.hero-number p {position: absolute; left: calc(50% + clamp(7.5rem, 17vw, 13rem)); top: 38%; margin: 0; text-align: left; line-height: 1.35;}
+
+/* Lingkaran tipe: melayang dan bergeser mengikuti kursor */
+.st-key-hero_types, .st-key-hero_types * {position: static;}
+.st-key-hero_types {height: 0; min-height: 0; overflow: visible;}
+.stApp .st-key-hero_types .orb {position: absolute; z-index: 1; display: grid; place-items: center; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); color: var(--t, #fff); font-size: calc(var(--s) * .25); font-weight: 700; transform: translate(calc(var(--mx, 0) * var(--s) * -.3), calc(var(--my, 0) * var(--s) * -.3)); transition: transform .4s ease-out; animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) calc(.5s + var(--i) * 80ms) backwards, float calc(5s + var(--i) * .6s) ease-in-out infinite;}
+.orb-0 {--i: 0; --s: 5.5rem; --c: var(--coral); left: -1.5rem; top: 46%;}
+.orb-1 {--i: 1; --s: 6.25rem; --c: #fff; --t: var(--plum); right: -1.5rem; top: 50%;}
+.orb-2 {--i: 2; --s: 3.75rem; --c: var(--plum); left: 11%; top: 62%;}
+.orb-3 {--i: 3; --s: 3.75rem; --c: var(--coral); right: 13%; top: 66%;}
+.orb-4 {--i: 4; --s: 6.5rem; --c: #fff; --t: var(--plum); left: 7%; bottom: -1.25rem;}
+.orb-5 {--i: 5; --s: 5.25rem; --c: var(--plum); right: 8%; bottom: -1.25rem;}
+.orb-6 {--i: 6; --s: 3.5rem; --c: var(--peri); left: 24%; bottom: 9%;}
+.orb-7 {--i: 7; --s: 3.25rem; --c: var(--peri); right: -.75rem; top: 78%;}
+
+/* Isi landing */
+.stApp section h2, .st-key-explorer h2, .st-key-closing h2 {padding: 0; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 600; line-height: 1.12;}
+.stApp section h3, .preview h3 {padding: 0; font-size: 1.2rem; font-weight: 700;}
+.stApp section ul, .stApp section ol, .preview ol {margin: 0; padding: 0; list-style: none;}
+.stApp section li, .preview li {margin: 0;}
+section[id], #jurusan {scroll-margin-top: 1.5rem;}
+.split {display: grid; grid-template-columns: 2fr 3fr; gap: clamp(2rem, 6vw, 5rem); padding: clamp(4rem, 9vw, 7rem) clamp(0rem, 3vw, 2.5rem);}
+.split {overflow-x: clip;}
+.split > div > p {margin-top: 1.25rem; color: var(--muted); font-size: 1.05rem; line-height: 1.6;}
+.poles li {display: grid; grid-template-columns: 4rem 1fr 4rem; align-items: center; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line);}
+.poles li:first-child {padding-top: 0;}
+.poles li:last-child {border: 0;}
+.pole {font-size: 3.5rem; font-weight: 600; line-height: 1; color: var(--coral);}
+.pole-end {color: var(--peri); text-align: right;}
+.poles p {margin: .25rem 0 0; color: var(--muted);}
+.poles .scale {display: flex; align-items: center; gap: .75rem; margin-top: .75rem; color: var(--plum); font-size: .9rem; font-weight: 600;}
+.scale i {flex: 1; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--coral), var(--peri));}
+.process {padding: clamp(2rem, 5vw, 4rem); border-radius: 1.75rem; background: var(--plum); color: #fff;}
+.st-key-explorer {padding: clamp(4rem, 9vw, 7rem) clamp(0rem, 3vw, 2.5rem);}
+.st-key-explorer h2 + p {margin-top: .75rem; color: var(--muted);}
+.preview {display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(1.25rem, 4vw, 3rem);}
+.preview-type {margin: 0; font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 600; letter-spacing: -.07em; line-height: 1; color: var(--coral);}
+.preview li {padding: .9rem 0; border-bottom: 1px solid var(--line);}
+.preview li:last-child {border: 0;}
+.preview li:first-child h3 {font-size: 1.6rem;}
+.preview li p {margin: .2rem 0 0; color: var(--muted);}
+.preview-empty {padding: 2rem 0; color: var(--muted);}
+.limits {display: grid; grid-template-columns: 3fr 2fr; gap: clamp(1.5rem, 6vw, 5rem); padding: clamp(2rem, 5vw, 3.5rem) clamp(0rem, 3vw, 2.5rem); border-block: 1px solid var(--line);}
+.limits p {margin: 0 0 1rem; line-height: 1.65;}
+.st-key-closing {align-items: center; padding: clamp(4rem, 9vw, 6.5rem) 0; text-align: center;}
+.footer {display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; color: var(--muted); font-size: .9rem;}
+.stApp .footer a {color: var(--plum);}
+
+/* Kenalan dan soal */
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] p {color: var(--muted); opacity: 1;}
+.st-key-page_header {gap: .5rem; padding: .5rem .25rem 1rem;}
+.stApp .st-key-page_header h1 {padding: 0 0 .75rem; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700;}
+.segments {display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem;}
+.segments span {display: block; font-size: .85rem; color: var(--muted);}
+.segments .now span {color: var(--plum); font-weight: 700;}
+.segments i {display: block; height: 8px; margin-top: .4rem; overflow: hidden; border-radius: 8px; background: #2f214822;}
+.segments b {display: block; height: 100%; border-radius: 8px; background: var(--coral);}
+.st-key-workspace {padding: .75rem; border-radius: 2.25rem; background: var(--paper);}
+.st-key-workspace [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) {align-items: stretch;}
+.st-key-workspace [data-testid="stColumn"]:first-child [data-testid="stVerticalBlock"] {height: 100%;}
+[class*="st-key-rail_"] {min-height: 26rem; padding: 2rem; justify-content: space-between;}
+.stApp [class*="st-key-rail_"] h2 {padding: 0; font-size: 2rem; font-weight: 600;}
+.rail-letters {display: flex; align-items: baseline; gap: .12em; font-size: clamp(5rem, 11vw, 8.5rem); font-weight: 600; line-height: .9; letter-spacing: -.06em;}
+.rail-letters small {font-size: .35em; letter-spacing: 0;}
+.rail-note {margin: 0; line-height: 1.55;}
+.rail-parts {margin: 0; padding: 0 !important; list-style: none;}
+.stApp .rail-parts li {display: flex; justify-content: space-between; margin: 0; padding: .7rem 0; border-top: 1px solid #ffffff55; font-size: 1rem;}
+.st-key-question_panel {min-height: 26rem; padding: clamp(1.25rem, 4vw, 2.75rem); justify-content: center; gap: 1.25rem;}
+.stApp .st-key-question_panel h3 {padding: 0; font-size: clamp(1.5rem, 3vw, 2rem);}
+.st-key-question_panel .stTextInput input {min-height: 52px; font-size: 1.1rem;}
+.st-key-question_panel .stRadio [data-testid="stWidgetLabel"] {margin-bottom: 1.5rem;}
+.st-key-question_panel .stRadio [data-testid="stWidgetLabel"] p {font-size: clamp(1.35rem, 2.8vw, 1.95rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: balance;}
+.stRadio, .stRadio > div {width: 100%;}
+.stRadio [role="radiogroup"] {display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; width: 100%;}
+.stRadio [role="radiogroup"] label {min-height: 84px; margin: 0; padding: 1rem; align-items: center; border: 1.5px solid #2f214855; border-radius: 1rem; background: #fff; cursor: pointer; transition: background-color .15s, border-color .15s;}
+.stRadio [role="radiogroup"] label:hover {border-color: var(--plum); background: #f8eef0;}
+.stRadio [role="radiogroup"] label:has(input:checked) {border-color: var(--plum); background: var(--plum);}
+.stRadio [role="radiogroup"] label:has(input:checked) p {color: #fff; font-weight: 700;}
+.stRadio [role="radiogroup"] label:has(input:focus-visible) {outline: 3px solid var(--coral); outline-offset: 3px;}
+.st-key-question_navigation {margin-top: .75rem;}
+.st-key-next_question kbd {display: none;}
+
+/* Hasil */
+.st-key-result_banner {padding: clamp(1.5rem, 4vw, 3rem); gap: 1.25rem;}
+.stApp .st-key-result_banner h2 {padding: 0 0 .6rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600;}
+.stApp .st-key-result_banner [data-testid="stCaptionContainer"], .stApp .st-key-result_banner [data-testid="stCaptionContainer"] p {color: #fff; opacity: 1;}
+.st-key-result_body {padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1.75rem; background: var(--paper);}
+.st-key-result_body .stMarkdown {max-width: 72ch;}
+.st-key-result_body summary p {font-size: 1.15rem; font-weight: 700;}
+
+.process ol {display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.75rem !important;}
+.process li:first-child {grid-column: 1 / -1; max-width: 40rem;}
+.process li p {margin: .4rem 0 0; color: #e3dbea; line-height: 1.6;}
+.process .bot-pencari .top, .relay .bot-pencari .top, .type-reveal .bot-pencari .top {background: var(--peri);}
+.process .bot {--b: 7.5rem; margin: 1.5rem 0 1.25rem;}
+.st-key-type_preview [role="radiogroup"] {display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; width: 100%; overflow: visible; mask: none;}
+.st-key-type_preview button {width: 100%; min-width: 0; min-height: 48px; padding-inline: .25rem; border-radius: .85rem; justify-content: center; cursor: pointer; transition: background-color .15s, translate .15s;}
+.st-key-type_preview button:hover {translate: 0 -3px;}
+.stApp .st-key-type_preview [role="radiogroup"] button[data-selected="true"] {background: var(--plum); border-color: var(--plum); color: #fff;}
+.preview-type span {display: inline-block; animation: flip .55s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 80ms) backwards;}
+.preview li {animation: slide .5s ease-out backwards;}
+.preview li:nth-child(2) {animation-delay: .1s;} .preview li:nth-child(3) {animation-delay: .2s;}
+.type-reveal {position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem;}
+.type-reveal .trio {--b: 5.5rem;}
+.type-letters {display: grid; grid-template-columns: repeat(4, 1fr); flex: 1 1 20rem; max-width: 40rem; gap: 1rem;}
+.type-letters div {animation: flip .7s cubic-bezier(.2, .8, .2, 1) calc(2.4s + var(--i) * .18s) backwards;}
+.type-letters strong {display: block; font-size: clamp(3.5rem, 10vw, 7.5rem); font-weight: 600; line-height: 1;}
+.type-letters span {font-size: clamp(.75rem, 1.6vw, 1rem);}
+
+/* Trio agen. Semua ukuran dalam em, jadi cukup ubah --b. */
+/* \3c = tanda kurang dari; ditulis mentah, sanitizer st.html membuang seluruh CSS ini */
+@property --x {syntax: "\3c percentage>"; inherits: false; initial-value: 30%;}
+@property --y {syntax: "\3c percentage>"; inherits: false; initial-value: 40%;}
+.bot {position: relative; flex: none; width: 10em; height: 10em; font-size: calc(var(--b, 7rem) / 10);}
+.bot * {position: absolute; display: block;}
+.head {inset: 0; transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite;}
+.body {inset: 0; background: var(--skin);}
+.face {inset: 0; transform: translate(calc(var(--mx, 0) * .75em), calc(var(--my, 0) * .5em)); transition: transform .15s ease-out;}
+.eye {top: 3.3em; left: 2.7em; width: 1.4em; height: 1.9em; border-radius: 50%; background: radial-gradient(circle at 65% 28%, #fff 18%, var(--plum) 20%); animation: blink 4.6s infinite;}
+.eye + .eye {left: 5.9em;}
+.mouth {top: 6em; left: 4em; width: 2em; height: 1em; border-bottom: .35em solid var(--plum); border-radius: 0 0 1.2em 1.2em; transition: height .2s, background-color .2s;}
+.bot-penebak {--skin: #aab5ee;}
+.bot-penebak .body {border-radius: 50%;}
+.bot-penebak .eye {top: 2.9em; left: 1.9em; width: 2.7em; height: 2.7em; border: .3em solid var(--plum); background: radial-gradient(circle, var(--plum) 34%, #fff 37%);}
+.bot-penebak .eye + .eye {left: 5.4em;}
+.bot-penebak .top, .bot-penjelas .top {left: 4.85em; top: -1.5em; width: .3em; height: 1.8em; background: var(--skin); transform-origin: 50% 100%; animation: sway 2.6s ease-in-out infinite;}
+.bot-penebak .top::before, .bot-penjelas .top::before {content: ""; position: absolute; left: -.45em; top: -.8em; width: 1.2em; height: 1.2em; border-radius: 50%; background: #fff;}
+.bot-pencari {--skin: #fff8f3;}
+.bot-pencari .body {border-radius: 2.6em;}
+.bot-pencari .top {z-index: 1; left: .4em; top: -1.6em; width: 9.2em; height: 3.2em; background: var(--plum); clip-path: polygon(50% 0, 100% 42%, 50% 84%, 0 42%); filter: brightness(1.25);}
+.bot-pencari .head::after {content: ""; position: absolute; z-index: 1; left: 8.4em; top: -.3em; width: .3em; height: 2.6em; border-radius: .3em; background: var(--coral); transform-origin: 50% 0; animation: sway 1.9s ease-in-out infinite;}
+.bot-penjelas {--skin: #ff9c86;}
+.bot-penjelas .body {inset: 0 0 1.2em; border-radius: 3.6em;}
+.bot-penjelas .body::after {content: ""; position: absolute; left: 1.7em; bottom: -1.5em; width: 2.6em; height: 2.4em; background: var(--skin); clip-path: polygon(0 0, 100% 0, 10% 100%);}
+.bot-penjelas .mouth {height: 1.3em; border: 0; background: var(--plum); animation: talk 2.8s ease-in-out infinite;}
+.trio {display: flex; justify-content: center; gap: .75rem;}
+.trio .bot:nth-child(2) .head {animation-delay: -1.1s;} .trio .bot:nth-child(3) .head {animation-delay: -2.2s;}
+.trio .bot:nth-child(2) .eye {animation-delay: -1.7s;} .trio .bot:nth-child(3) .eye {animation-delay: -3s;}
+
+/* Hero: trio mengintip dari balik kartu */
+.st-key-hero .trio {--b: clamp(5.5rem, 9vw, 7.5rem); position: relative; z-index: 1; gap: 1.5rem; margin: 2.25rem 0 calc(var(--b) * -.24);}
+.st-key-hero .bot {animation: rise .8s cubic-bezier(.3, 1.5, .5, 1) .5s backwards;}
+.st-key-hero .bot:nth-child(2) {animation-delay: .65s;} .st-key-hero .bot:nth-child(3) {animation-delay: .8s;}
+.hands {--b: clamp(5.5rem, 9vw, 7.5rem); position: absolute; top: -2.3rem; left: 50%; display: flex; gap: 1.5rem; translate: -50% 0;}
+.hands i {--skin: #aab5ee; position: relative; width: var(--b); height: 1.1rem; animation: pop .4s ease-out 1.1s backwards;}
+.hands i:nth-child(2) {--skin: #ffe9dc;} .hands i:nth-child(3) {--skin: #ff9c86;}
+.hands i::before, .hands i::after {content: ""; position: absolute; left: 12%; width: 1.35rem; height: 1.1rem; border-radius: .7rem; background: var(--skin); box-shadow: 0 1px 3px #2f214866;}
+.hands i::after {left: auto; right: 12%;}
+.st-key-hero_card {animation: rise .7s cubic-bezier(.2, .8, .2, 1) .25s backwards;}
+.hero-number strong {animation: rise .9s cubic-bezier(.2, .8, .2, 1) .5s backwards;}
+.st-key-hero, .st-key-result_banner, [class*="st-key-rail_"] {animation: drift 16s ease-in-out infinite;}
+.st-key-closing .trio {--b: 6rem; margin: 1.5rem 0 1.5rem;}
+.st-key-closing:has(button:hover) .head, .st-key-closing:has(button:focus-visible) .head {animation: hop .5s ease-in-out infinite;}
+
+/* Reaksi: setuju mengangguk, netral memiringkan kepala, tidak setuju menggeleng */
+.st-key-hero:has(.st-key-hero_answer_2 button:is(:hover, :focus-visible)) .head,
+.st-key-workspace:has(.stRadio [role="radiogroup"] > :nth-child(3) input:checked) .head {animation: nod .45s ease-in-out 2;}
+.st-key-hero:has(.st-key-hero_answer_1 button:is(:hover, :focus-visible)) .head,
+.st-key-workspace:has(.stRadio [role="radiogroup"] > :nth-child(2) input:checked) .head, .unsure .head {animation: tilt 1.4s ease-in-out infinite alternate;}
+.st-key-hero:has(.st-key-hero_answer_0 button:is(:hover, :focus-visible)) .head,
+.st-key-workspace:has(.stRadio [role="radiogroup"] > :nth-child(1) input:checked) .head {animation: shake .5s ease-in-out 2;}
+.st-key-hero:has(.st-key-hero_answer_2 button:is(:hover, :focus-visible)) .mouth,
+.st-key-workspace:has(.stRadio [role="radiogroup"] > :nth-child(3) input:checked) .mouth {height: 1.5em; background: var(--plum);}
+.st-key-workspace:has(.stRadio [role="radiogroup"] > :nth-child(-n + 2) input:checked) .mouth, .unsure .mouth {height: .3em; border-radius: 0;}
+
+/* Soal: tiap pernyataan baru masuk dari kanan, pilihan menyusul */
+[class*="st-key-rail_"] .trio {--b: 4.75rem; margin: 1.5rem 0 1rem;}
+.st-key-companion {flex-wrap: nowrap;}
+.st-key-companion .bot {--b: 6rem; margin: 1rem .5rem 0 0;}
+.bubble {margin: 0; padding: .75rem 1rem; border-radius: 1rem 1rem 1rem .25rem; background: #fff; color: var(--plum); font-weight: 600; line-height: 1.35; animation: pop .35s cubic-bezier(.3, 1.5, .5, 1) backwards; transform-origin: 0 100%;}
+.stRadio [data-testid="stWidgetLabel"] {animation: slide .4s ease-out backwards;}
+.stRadio [role="radiogroup"] > * {animation: slide .4s ease-out .08s backwards;}
+.stRadio [role="radiogroup"] > :nth-child(2) {animation-delay: .14s;} .stRadio [role="radiogroup"] > :nth-child(3) {animation-delay: .2s;}
+.stRadio [role="radiogroup"] label {width: 100%;}
+.stApp .stRadio [data-testid="stRadioOption"] {display: flex; align-items: center;}
+.segments .now b {animation: fill .5s ease-out;}
+
+/* Estafet tiga agen: satu linimasa, tiap agen mulai pada --t. Gaya dasar = keadaan akhir. */
+.relay {position: fixed; inset: 0; z-index: 999; overflow: hidden auto; display: grid; grid-template-columns: repeat(3, minmax(0, 19rem)); place-content: safe center; gap: clamp(1.5rem, 4vw, 4rem); padding: 1.5rem; background: radial-gradient(60% 70% at 12% 8%, var(--peri), transparent 80%), var(--plum); color: #fff;}
+.relay p {margin: 0;}
+.relay-text {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);}
+.agent {display: grid; grid-template-rows: 4.5rem auto 13rem; justify-items: center; gap: 1.5rem; text-align: center; animation: wake .4s ease-out var(--t) backwards;}
+.relay .bubble {align-self: end; border-radius: 1rem; transform-origin: 50% 100%; animation: pop .35s cubic-bezier(.3, 1.5, .5, 1) calc(var(--t) + var(--say)) backwards;}
+.who {display: grid; justify-items: center;}
+.who strong {font-size: 1.35rem;}
+.who-bot {--b: 8.5rem; position: relative; margin: 2.5rem 0 1rem;}
+.agent .head {animation: breathe 3.4s ease-in-out infinite, hop .55s ease-in-out var(--t) var(--hops);}
+.resting .eye {scale: 1 .12; animation: none;}
+.dots {position: absolute; inset: 0; font-size: calc(var(--b) / 10);}
+.dots i {position: absolute; left: calc(50% - .4em); top: calc(50% - .4em); width: .8em; height: .8em; border-radius: 50%; background: var(--c); transform: rotate(var(--a)) translateX(0) scale(0); animation: absorb .5s ease-in calc(var(--i) * 26ms) backwards;}
+.slots {display: flex; gap: .5rem; font-size: 3.25rem; font-weight: 600; line-height: 1.25;}
+.slot {text-align: center; width: 1.15em; height: 1.25em; overflow: hidden; border-radius: .8rem; background: #fff; color: var(--plum);}
+.reel {transform: translateY(calc(-100% * 6 / 7)); animation: reel calc(1.1s + var(--i) * .25s) cubic-bezier(.15, .7, .2, 1) calc(var(--t) + .4s) backwards;}
+.resting .reel {animation: none;}
+.reel span {display: block; height: 1.25em;}
+.deck {position: relative; display: grid; gap: .5rem; width: 13rem;}
+.major {padding: .6rem .75rem; border-radius: .8rem; background: #fff; color: var(--plum); font-weight: 600; box-shadow: 0 2px 8px #0004;}
+.deck .major:not(.pick) {position: absolute; inset: 3.25rem 0 auto; z-index: calc(30 - var(--i)); opacity: 0; transform: translateX(calc(var(--side) * 7rem)) rotate(calc(var(--side) * 25deg)); animation: riffle .4s ease-in calc(var(--t) + var(--i) * 55ms) backwards;}
+.pick {animation: pop .4s cubic-bezier(.3, 1.5, .5, 1) calc(var(--t) + 1.5s + var(--i) * .15s) backwards;}
+.paper {display: grid; gap: .8rem; width: 14rem; padding: 1rem 1.1rem; border-radius: .8rem; background: #fff8f3; color: var(--plum); text-align: left;}
+.paper p {font-weight: 600; line-height: 1.3; animation: slide .4s ease-out calc(var(--t) + var(--i) * .15s) backwards;}
+.paper i {display: block; height: .3rem; margin-top: .35rem; border-radius: .3rem; background: var(--peri); transform-origin: 0 50%; animation: write 3.2s ease-in-out calc(var(--t) + .5s + var(--l) * .25s) infinite backwards;}
+.paper i:last-child {width: 70%;}
+@keyframes wake {from {opacity: .35;}}
+@keyframes absorb {from {transform: rotate(var(--a)) translateX(var(--d)) scale(1);}}
+@keyframes reel {from {transform: none;}}
+@keyframes riffle {from {opacity: 1; transform: rotate(calc(var(--side) * 2deg));}}
+@keyframes write {0% {transform: scaleX(0);} 25%, 85% {transform: none; opacity: 1;} 100% {opacity: 0;}}
+
+/* Tirai selesai: hitung sampai 60, trio melompat, lalu mengecil dan membuka hasil */
+@property --n {syntax: "\3c integer>"; inherits: false; initial-value: 60;}
+.finish {--wait: 1.1s; --b: clamp(5.5rem, 12vw, 9rem); visibility: hidden; position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; background: radial-gradient(55% 65% at 35% 45%, var(--coral), transparent 75%), radial-gradient(60% 75% at 85% 35%, var(--plum), transparent 80%), linear-gradient(160deg, var(--peri), var(--mauve)); color: #fff; animation: curtain 2.6s ease-in both;}
+.finish .confetti {inset: 45% auto auto 50%;}
+.finish .bot {animation: rise .6s cubic-bezier(.3, 1.5, .5, 1) backwards;}
+.finish .bot:nth-child(2) {animation-delay: .1s;} .finish .bot:nth-child(3) {animation-delay: .2s;}
+.finish .head {animation: hop .45s ease-in-out .9s 3;}
+.finish p {margin: 0; font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 600;}
+.finish .finish-count {margin-top: 1rem; font-size: clamp(6rem, 18vw, 12rem); line-height: 1; letter-spacing: -.06em; font-variant-numeric: tabular-nums; counter-reset: n var(--n); animation: count 1.1s ease-out backwards;}
+.finish-count::after {content: counter(n);}
+.finish .finish-type {margin-top: 1rem; font-size: clamp(6rem, 18vw, 12rem); line-height: 1; letter-spacing: -.06em;}
+@keyframes curtain {0% {visibility: visible; clip-path: circle(100% at 50% 45%);} 78% {clip-path: circle(100% at 50% 45%);} 99% {visibility: visible;} 100% {visibility: hidden; clip-path: circle(0 at 50% 45%);}}
+@keyframes count {from {--n: 0;}}
+
+/* Keyakinan rendah: titik bergeser dari tengah ke posisi jawaban */
+.st-key-result_banner .unsure {padding: 1.25rem 1rem 0 0;}
+.poles.lean {max-width: 46rem; margin: 1.5rem 0 !important;}
+.stApp .lean .pole {animation: none;}
+.lean .scale i {position: relative;}
+.stApp .lean .scale i::after {content: ""; position: absolute; top: -6px; left: clamp(0px, var(--at) - 8px, 100% - 16px); width: 16px; height: 16px; border-radius: 50%; background: var(--plum); animation: settle 1.2s cubic-bezier(.3, 1.6, .5, 1) 2.6s backwards;}
+@keyframes settle {from {left: calc(50% - 8px);}}
+
+/* Hasil */
+.type-reveal .head {animation: hop .5s ease-in-out 3s 4, breathe 3.4s ease-in-out 5s infinite;}
+.confetti {position: absolute; inset: 50% auto auto 45%;}
+.confetti i {position: absolute; width: .6rem; height: 1rem; border-radius: .15rem; background: #fff; opacity: 0; animation: burst 1.6s cubic-bezier(.1, .7, .3, 1) calc(var(--wait, 3s) + var(--i) * 60ms);}
+.confetti i:nth-child(3n) {background: #ff9c86;} .confetti i:nth-child(3n + 1) {background: #aab5ee;}
+.st-key-result_body [data-testid="stExpander"] {animation: slide .5s ease-out backwards;}
+
+/* Muncul mengikuti scroll. Browser tanpa dukungan langsung menampilkan isinya. */
+@supports (animation-timeline: view()) {
+  .split > div, .poles li, .process h2, .process li, .st-key-explorer h2, .limits > *, .st-key-closing h2 {animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 8rem;}
+  .pole {animation: from-left linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;}
+  .pole-end {animation-name: from-right;}
+  .scale i {position: relative;}
+  .scale i::after {content: ""; position: absolute; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: var(--plum); animation: knob linear both; animation-timeline: view();}
+}
+@keyframes reveal {from {opacity: 0; translate: 0 3rem;}}
+@keyframes from-left {from {translate: -3rem 0; rotate: -25deg;}}
+@keyframes from-right {from {translate: 3rem 0; rotate: 25deg;}}
+@keyframes knob {from {left: 0;} to {left: calc(100% - 16px);}}
+@keyframes word {from {opacity: 0; translate: 0 .6em; rotate: 4deg;}}
+@keyframes pop {from {opacity: 0; scale: .3;}}
+@keyframes rise {from {opacity: 0; translate: 0 45%;}}
+@keyframes slide {from {opacity: 0; translate: 2rem 0;}}
+@keyframes flip {from {opacity: 0; transform: perspective(40rem) rotateX(-90deg);}}
+@keyframes fill {from {width: var(--from);}}
+@keyframes float {50% {translate: 0 -.9rem;}}
+@keyframes drift {50% {--x: 60%; --y: 70%;}}
+@keyframes breathe {50% {transform: scale(1.03, .96);}}
+@keyframes blink {0%, 94%, 100% {scale: 1;} 97% {scale: 1 .08;}}
+@keyframes sway {0%, 100% {rotate: -12deg;} 50% {rotate: 12deg;}}
+@keyframes talk {0%, 40%, 100% {scale: 1 .35;} 10%, 30% {scale: 1;} 20% {scale: 1 .5;}}
+@keyframes nod {50% {transform: translateY(8%) scale(1.04, .92);}}
+@keyframes tilt {from {transform: rotate(-9deg);} to {transform: rotate(9deg);}}
+@keyframes shake {25% {transform: translateX(-7%) rotate(-5deg);} 75% {transform: translateX(7%) rotate(5deg);}}
+@keyframes hop {50% {transform: translateY(-14%) scale(.97, 1.04);}}
+@keyframes burst {0% {opacity: 1; transform: rotate(var(--a)) translateX(0);} 70% {opacity: 1;} 100% {opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) rotate(540deg);}}
+
+@media (max-width: 900px) {
+  .stApp .nav a {display: none;}
+  .orb-2, .orb-3, .orb-6, .orb-7 {display: none !important;}
+  .orb-0 {--s: 3.75rem; left: -.5rem; top: auto; bottom: 7rem;}
+  .orb-1 {--s: 3.75rem; right: -.5rem; top: auto; bottom: 8rem;}
+  .orb-4 {--s: 4.25rem;} .orb-5 {--s: 3.75rem;}
+  .split, .limits, .process ol {grid-template-columns: 1fr;}
+  .relay {grid-template-columns: minmax(0, 23rem); gap: 1.5rem;}
+  .agent {grid-template: auto 1fr / 6.5rem 1fr; justify-items: start; gap: .6rem 1rem; text-align: left;}
+  .who {grid-area: 1 / 1 / 3; align-self: center;}
+  .who-bot {--b: 5.5rem; margin: 1rem 0 .4rem;}
+  .who .task {display: none;}
+  .relay .bubble {padding: .5rem .8rem;}
+  .slots {font-size: 2.4rem;}
+  .deck {gap: .35rem;} .major {padding: .4rem .7rem;}
+  .deck .major:not(.pick) {inset-block-start: 2.4rem;}
+  .paper {gap: .5rem; padding: .7rem .9rem;}
+  .type-reveal {flex-wrap: wrap;}
+}
+@media (max-width: 640px) {
+  .st-key-hero_nav {gap: .6rem;} .wordmark {margin: 0;}
+  .st-key-hero_nav .stButton button {padding-inline: .9rem;}
+  .hero-number {height: 11rem;}
+  .hero-number p {position: static; text-align: center;}
+  .hero-number p br {display: none;}
+  .poles li {grid-template-columns: 2.5rem 1fr 2.5rem;}
+  .pole {font-size: 2.25rem;}
+  .preview {grid-template-columns: 1fr;}
+  .st-key-hero_card {padding: 1.5rem 1.35rem;}
+  [class*="st-key-rail_"] {min-height: 0; padding: 1.25rem; gap: .75rem;}
+  .rail-letters {font-size: 3.5rem;}
+  .st-key-question_panel {min-height: 0;}
+  .stRadio [role="radiogroup"] {grid-template-columns: 1fr;}
+  .stRadio [role="radiogroup"] label {min-height: 54px; padding: .75rem 1rem;}
+}
+
+/* Sistem meminta gerak dikurangi: langsung ke keadaan akhir */
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto;}
+  .stApp *, .stApp *::before, .stApp *::after {animation: none !important; transition: none !important;}
+  .stApp :is(.face, .orb) {transform: none !important;}
+}

@@ -7,6 +7,7 @@ from typing import TypedDict
 
 class MASState(TypedDict, total=False):
     answers: list[int]          # 60 jawaban kuesioner, nilai -1/0/1 (diisi user)
+    known_type: str             # tipe MBTI yang dipilih user sendiri; classifier dilewati
     preferred_major: str        # kandidat yang ingin didahulukan, jika ada
     mbti_type: str              # hasil Agen 1, mis. "INTJ"
     mbti_confidence: float      # confidence Agen 1 (0.0-1.0)
